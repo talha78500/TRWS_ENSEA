@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRWS | Conseil en électronique et informatique</title>
+<meta name="description" content="Conseil et prototypage en électronique, systèmes embarqués, informatique et conception 3D. Découvrez nos services et des projets d'étudiants de l'ENSEA.">
+<meta property="og:title" content="TRWS | Conseil en électronique et informatique">
+<meta property="og:description" content="Conseil et prototypage en électronique, systèmes embarqués, informatique et conception 3D.">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/icone.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <div class="dedans">
+    <a class="logo" href="index.html" data-nom>TRWS</a>
+    <button class="menu" type="button" aria-expanded="false">Menu</button>
+    <nav aria-label="Menu principal">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#realisations">Réalisations</a>
+      <a href="index.html#methode">Méthode</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- ACCUEIL -->
+<section class="hero">
+  <div class="dedans">
+    <h1>De l'idée au prototype, en électronique et en informatique</h1>
+    <div>
+      <p>Nous vous aidons à concevoir des cartes, programmer des systèmes embarqués et développer les logiciels qui vont avec.</p>
+      <div class="actions">
+        <a class="bouton" href="#contact">Parler de votre projet</a>
+        <a href="#realisations">Voir les réalisations</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="photo">
+  <img src="images/drone-cablage.jpg" alt="Câblage du contrôleur de vol et des moteurs au centre d'un drone">
+  <a href="projet.html?id=drone-medical">Câblage d'un drone de secours, projet étudiant</a>
+</div>
+
+<!-- SERVICES : le texte se modifie dans contenu/site.js -->
+<section class="bande" id="services">
+  <div class="dedans">
+    <h2>Ce que nous faisons</h2>
+    <p class="intro">Chaque service est accompagné de projets étudiants où ces compétences ont été mises en pratique.</p>
+    <ul class="services" id="liste-services"></ul>
+  </div>
+</section>
+
+<!-- RÉALISATIONS : les projets se modifient dans contenu/projets.js -->
+<section class="bande realisations" id="realisations">
+  <div class="dedans">
+    <h2>Réalisations</h2>
+    <p class="intro">Des projets menés par des étudiants de l'ENSEA, à l'école ou avant d'y entrer. Ce sont des projets de formation, pas des missions pour des clients.</p>
+    <div class="filtres" id="filtres" role="group" aria-label="Filtrer par domaine"></div>
+    <ul class="grille" id="grille"></ul>
+  </div>
+</section>
+
+<!-- MÉTHODE -->
+<section class="bande" id="methode">
+  <div class="dedans">
+    <h2>Comment se déroule un projet</h2>
+    <ol class="etapes">
+      <li><h3>Comprendre</h3><p>Nous précisons avec vous le besoin, les contraintes et le budget.</p></li>
+      <li><h3>Choisir</h3><p>Nous comparons les solutions et les composants avant de commencer la conception.</p></li>
+      <li><h3>Fabriquer</h3><p>Nous réalisons un prototype, puis nous le mesurons et le corrigeons.</p></li>
+      <li><h3>Transmettre</h3><p>Vous recevez les schémas, le code et la documentation.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- CONTACT : e-mail et téléphone se modifient dans contenu/site.js -->
+<section class="bande contact" id="contact">
+  <div class="dedans">
+    <div>
+      <h2>Parlez-nous de votre projet</h2>
+      <p class="intro">Quelques lignes suffisent : ce que vous voulez faire, où vous en êtes et pour quand.</p>
+      <ul class="coord"></ul>
+    </div>
+    <form>
+      <div><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" required></div>
+      <div><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="large"><label for="sujet">Sujet</label><select id="sujet" name="sujet"></select></div>
+      <div class="large"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+      <div class="piege"><input name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
+      <div class="large"><button class="bouton">Envoyer le message</button></div>
+      <p class="etat large" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied">
+  <div class="dedans">
+    <span>© <span data-annee>2026</span> <span data-nom>TRWS</span></span>
+    <a href="mentions-legales.html">Mentions légales</a>
+  </div>
+</footer>
+
+<script src="contenu/site.js"></script>
+<script src="contenu/projets.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
