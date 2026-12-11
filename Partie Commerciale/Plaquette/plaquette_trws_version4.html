@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Plaquette TRWS - version 4</title>
+<!--
+  Plaquette commerciale TRWS, version 4 : escape games, version claire et colorée.
+  Format : livret A4 portrait de 8 pages (impression recto/verso, pliage-agrafage ou PDF à envoyer).
+  Ordre : 1 couverture · 2 vos défis · 3 pourquoi nous · 4 nos formules · 5 exemples d'énigmes
+          6 notre méthode · 7 nos preuves · 8 contact
+  Les textes entre [crochets] sont à compléter.
+-->
+<style>
+@font-face{font-family:Archivo;src:url("../Projects lists to build portfolio/site-web-portfolio/fonts/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@page{size:210mm 297mm;margin:0}
+:root{
+  --nuit:#0c1f18; --nuit2:#123528; --vert:#00573d; --vert-clair:#e3f0e9;
+  --cuivre:#f0a878; --cuivre-fonce:#c8743f; --encre:#10231c; --gris:#55665e; --creme:#faf5ef; --trait:#dfe6e2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#7d8580}
+body{font-family:Archivo,Arial,sans-serif;color:var(--encre);font-size:9.6pt;line-height:1.48;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff;margin:10mm auto;break-after:page;display:flex;flex-direction:column}
+@media print{html,body{background:#fff}.page{margin:0}}
+h1,h2,h3{font-stretch:112%;letter-spacing:-.02em;line-height:1.05}
+em{font-style:normal;color:var(--cuivre-fonce)}
+.sombre{background:var(--nuit);color:#fff}
+.sombre em{color:var(--cuivre)}
+.creme{background:var(--creme)}
+.aComp{background:#fff3c4;color:#7a5200;padding:0 1.2mm;border-radius:.8mm;font-weight:600}
+svg.ico{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.marge{padding:0 16mm}
+
+/* en-tête de section */
+.surtitre{display:inline-flex;align-items:center;gap:2.5mm;font-size:8pt;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--cuivre-fonce)}
+.sombre .surtitre{color:var(--cuivre)}
+.surtitre::before{content:"";width:9mm;height:.7mm;background:currentColor;border-radius:1mm}
+.titre{font-size:30pt;font-weight:800;margin:3mm 0 4mm}
+.chapo{font-size:11pt;line-height:1.5;color:var(--gris);max-width:150mm}
+.sombre .chapo{color:rgba(255,255,255,.8)}
+
+/* pied de page */
+.pied{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:0 16mm 9mm;font-size:7pt;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.sombre .pied{color:rgba(255,255,255,.55)}
+.pied b{color:var(--cuivre-fonce);font-size:9pt;letter-spacing:.05em}
+.sombre .pied b{color:var(--cuivre)}
+
+.logo{display:flex;align-items:center;gap:3mm}
+.logo svg{width:12mm;height:12mm}
+.logo b{font-size:22pt;font-weight:800;font-stretch:125%;letter-spacing:.05em;line-height:1}
+.logo small{display:block;font-size:6.4pt;font-weight:500;letter-spacing:.18em;text-transform:uppercase;opacity:.75;font-stretch:100%;margin-top:1.2mm}
+.circuit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* ============ P1 COUVERTURE ============ */
+.couv{background:radial-gradient(90% 55% at 50% 52%,#174433 0%,var(--nuit) 72%)}
+.couv .haut{display:flex;justify-content:space-between;align-items:center;padding:16mm 16mm 0;position:relative}
+.couv .pastille{border:.35mm solid var(--cuivre);color:var(--cuivre);border-radius:6mm;padding:1.6mm 4mm;font-size:7.5pt;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.couv .illu{position:relative;width:150mm;height:118mm;margin:10mm auto 0;display:block}
+.couv h1{position:relative;font-size:40pt;font-weight:800;text-align:center;line-height:1.02;padding:0 14mm}
+.couv .sous{position:relative;text-align:center;font-size:12pt;color:rgba(255,255,255,.82);margin:6mm auto 0;max-width:140mm;line-height:1.45}
+.couv .bas{position:relative;margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);border-top:.3mm solid rgba(240,168,120,.35)}
+.couv .bas div{padding:6mm 4mm 8mm;text-align:center;font-size:8pt;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.85)}
+.couv .bas div+div{border-left:.3mm solid rgba(240,168,120,.35)}
+.couv .bas svg{display:block;margin:0 auto 2mm;width:7mm;height:7mm;color:var(--cuivre)}
+
+/* ============ P2 VOS DÉFIS ============ */
+.defis .entete{padding:18mm 16mm 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin:9mm 16mm 0}
+.stat{background:#fff;border-radius:4mm;padding:6mm 5mm;box-shadow:0 1mm 4mm rgba(12,31,24,.08)}
+.stat b{display:block;font-size:24pt;font-weight:800;font-stretch:112%;color:var(--vert);line-height:1;letter-spacing:-.02em}
+.stat span{display:block;margin-top:2.5mm;font-size:8.6pt;color:var(--gris);line-height:1.38}
+.source{margin:3mm 16mm 0;font-size:6.6pt;color:var(--gris)}
+.problemes{margin:10mm 16mm 0;display:grid;gap:4.5mm}
+.probleme{display:grid;grid-template-columns:16mm 1fr 1fr;gap:6mm;align-items:center;background:#fff;border-radius:4mm;padding:5mm 6mm;border-left:1.6mm solid var(--cuivre-fonce)}
+.probleme .ic{width:16mm;height:16mm;border-radius:50%;background:var(--nuit);display:grid;place-items:center;color:var(--cuivre)}
+.probleme .ic svg{width:8mm;height:8mm}
+.probleme h3{font-size:12pt;font-weight:750;margin-bottom:1mm}
+.probleme p{font-size:8.8pt;color:var(--gris);line-height:1.4}
+.probleme .rep{border-left:.3mm dashed var(--trait);padding-left:6mm}
+.probleme .rep small{display:block;font-size:6.8pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--vert);margin-bottom:1mm}
+.probleme .rep p{color:var(--encre);font-weight:600}
+
+/* ============ P3 POURQUOI NOUS ============ */
+.hero{position:relative;height:118mm;background:url("../Projects lists to build portfolio/site-web-portfolio/images/drone-cablage.jpg") center 40%/cover;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:0 16mm 12mm}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,31,24,.25) 0%,rgba(12,31,24,.6) 45%,rgba(12,31,24,.96) 100%)}
+.hero>*{position:relative}
+.hero .titre{font-size:28pt;max-width:165mm}
+.hero p{font-size:10.5pt;line-height:1.5;color:rgba(255,255,255,.88);max-width:165mm}
+.atouts{display:grid;grid-template-columns:1fr 1fr;gap:5mm 8mm;margin:10mm 16mm 0}
+.atout{display:grid;grid-template-columns:12mm 1fr;gap:4mm;align-items:start}
+.atout .ic{width:12mm;height:12mm;border-radius:3mm;background:var(--vert-clair);display:grid;place-items:center;color:var(--vert)}
+.atout .ic svg{width:6.5mm;height:6.5mm}
+.atout h3{font-size:10.5pt;font-weight:750;margin-bottom:.8mm}
+.atout p{font-size:8.6pt;color:var(--gris);line-height:1.4}
+.compar{margin:9mm 16mm 0;border-radius:4mm;overflow:hidden;border:.3mm solid var(--trait)}
+.compar table{width:100%;border-collapse:collapse;font-size:8.4pt}
+.compar th,.compar td{padding:2.4mm 3.5mm;text-align:left;border-bottom:.3mm solid var(--trait)}
+.compar tr:last-child td{border-bottom:0}
+.compar th{background:var(--creme);font-size:7.2pt;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.compar th.nous,.compar td.nous{background:var(--nuit);color:#fff;font-weight:700}
+.compar th.nous{color:var(--cuivre)}
+.compar td:first-child{font-weight:700}
+
+.domaines{margin:10mm 16mm 0;display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+.domaines div{background:var(--nuit);color:#fff;border-radius:4mm;padding:5mm 4mm 5mm}
+.domaines b{font-size:9pt;color:var(--cuivre);letter-spacing:.1em}
+.domaines h3{font-size:11pt;font-weight:800;margin:2mm 0 1.5mm}
+.domaines p{font-size:7.8pt;line-height:1.4;color:rgba(255,255,255,.78)}
+/* ============ P4 FORMULES ============ */
+.formules{display:grid;grid-template-columns:repeat(3,1fr);gap:4.5mm;margin:9mm 16mm 0;align-items:stretch}
+.formule{border-radius:4.5mm;padding:7mm 5mm 6mm;background:var(--creme);display:flex;flex-direction:column;position:relative}
+.formule.phare{background:var(--nuit);color:#fff;transform:translateY(-3mm);box-shadow:0 3mm 8mm rgba(12,31,24,.25)}
+.formule .badge{position:absolute;top:-3.2mm;left:50%;transform:translateX(-50%);background:var(--cuivre);color:var(--nuit);font-size:6.6pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:1.2mm 3mm;border-radius:4mm;white-space:nowrap}
+.formule .num{font-size:8pt;font-weight:800;letter-spacing:.16em;color:var(--cuivre-fonce)}
+.formule.phare .num{color:var(--cuivre)}
+.formule h3{font-size:15pt;font-weight:800;margin:1.5mm 0 2mm;line-height:1.08}
+.formule .pour{font-size:8.2pt;color:var(--gris);line-height:1.38;min-height:17mm}
+.formule.phare .pour{color:rgba(255,255,255,.75)}
+.formule ul{list-style:none;margin:4mm 0 0;border-top:.3mm solid var(--trait);padding-top:3.5mm}
+.formule.phare ul{border-color:rgba(255,255,255,.18)}
+.formule li{font-size:8.2pt;line-height:1.35;padding-left:5mm;position:relative;margin-bottom:2mm}
+.formule li::before{content:"";position:absolute;left:0;top:1.1mm;width:2.6mm;height:1.4mm;border-left:.5mm solid var(--vert);border-bottom:.5mm solid var(--vert);transform:rotate(-45deg)}
+.formule.phare li::before{border-color:var(--cuivre)}
+.formule .prix{margin-top:auto;padding-top:3mm;font-size:8pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--vert)}
+.formule.phare .prix{color:var(--cuivre)}
+.techno{margin:11mm 16mm 0}
+.techno h3{font-size:10.5pt;font-weight:750;margin-bottom:3mm}
+.puces{display:flex;flex-wrap:wrap;gap:2mm}
+.puces span{display:inline-flex;align-items:center;gap:1.6mm;background:var(--vert-clair);color:var(--vert);border-radius:5mm;padding:1.5mm 3.4mm;font-size:8pt;font-weight:650}
+.puces span::before{content:"";width:1.6mm;height:1.6mm;border-radius:50%;background:var(--cuivre-fonce)}
+.encart{margin:11mm 16mm 0;background:var(--cuivre);color:var(--nuit);border-radius:4mm;padding:5mm 6mm;display:grid;grid-template-columns:12mm 1fr;gap:4mm;align-items:center}
+.encart svg{width:12mm;height:12mm}
+.encart b{display:block;font-size:11pt;margin-bottom:.6mm}
+.encart p{font-size:8.8pt;line-height:1.4}
+
+/* ============ P5 EXEMPLES ============ */
+.exemples .entete{padding:18mm 16mm 0;position:relative}
+.scenarios{margin:8mm 16mm 0;display:grid;gap:5mm;position:relative}
+.scenario{display:grid;grid-template-columns:44mm 1fr;gap:6mm;align-items:center;background:rgba(255,255,255,.05);border:.3mm solid rgba(240,168,120,.25);border-radius:4.5mm;padding:5mm}
+.scenario .vig{width:44mm;height:44mm;border-radius:3.5mm;background:radial-gradient(circle at 50% 45%,#1d4a39,#0a1913 75%);display:grid;place-items:center}
+.scenario .vig svg{width:38mm;height:38mm}
+.scenario h3{font-size:15pt;font-weight:800;margin-bottom:2.5mm}
+.scenario .deux{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.scenario small{display:block;font-size:6.8pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cuivre);margin-bottom:1mm}
+.scenario p{font-size:8.7pt;line-height:1.42;color:rgba(255,255,255,.85)}
+.mention-idee{margin:5mm 16mm 0;font-size:7.6pt;color:rgba(255,255,255,.6);position:relative}
+
+/* ============ P6 MÉTHODE ============ */
+.frise{margin:12mm 16mm 0;display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;position:relative}
+.frise::before{content:"";position:absolute;top:9mm;left:10%;right:10%;height:.8mm;background:linear-gradient(90deg,var(--vert),var(--cuivre-fonce))}
+.etape{text-align:center;position:relative}
+.etape .rond{width:18mm;height:18mm;border-radius:50%;margin:0 auto 4mm;display:grid;place-items:center;background:var(--vert);color:#fff;border:1.4mm solid #fff;box-shadow:0 0 0 .4mm var(--vert)}
+.etape:nth-child(n+3) .rond{background:var(--cuivre-fonce);box-shadow:0 0 0 .4mm var(--cuivre-fonce)}
+.etape .rond svg{width:7.5mm;height:7.5mm}
+.etape small{font-size:7pt;font-weight:800;letter-spacing:.16em;color:var(--cuivre-fonce)}
+.etape h3{font-size:12pt;font-weight:800;margin:1mm 0 2mm}
+.etape p{font-size:8.4pt;color:var(--gris);line-height:1.4}
+.livrables{margin:11mm 16mm 0;background:var(--creme);border-radius:4.5mm;padding:7mm 7mm 6mm}
+.livrables h3{font-size:12pt;font-weight:800;margin-bottom:4mm}
+.livrables .grille{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+.livrables .grille div{text-align:center;font-size:8.4pt;font-weight:650}
+.livrables .grille svg{display:block;width:10mm;height:10mm;margin:0 auto 2mm;color:var(--vert)}
+.engag{margin:10mm 16mm 0;display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+.engag div{border-top:1mm solid var(--vert);padding-top:3.5mm}
+.engag div:nth-child(2){border-color:var(--cuivre-fonce)}
+.engag h3{font-size:12pt;font-weight:800;margin-bottom:1.5mm}
+.engag p{font-size:8.6pt;color:var(--gris);line-height:1.42}
+.citation{margin:11mm 16mm 0;background:var(--nuit);color:#fff;border-radius:4.5mm;padding:8mm 10mm;font-size:13pt;font-weight:600;line-height:1.38;font-stretch:105%;position:relative}
+.citation::before{content:"“";position:absolute;left:5mm;top:-6mm;font-size:52pt;color:var(--cuivre);font-weight:800;line-height:1}
+.citation small{display:block;margin-top:3mm;font-size:7.6pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cuivre)}
+
+/* ============ P7 PREUVES ============ */
+.projets{margin:8mm 16mm 0;display:grid;grid-template-columns:1fr 1fr;gap:6mm 5mm}
+.projet img{width:100%;height:46mm;object-fit:cover;border-radius:3.5mm;display:block}
+.projet .meta{display:flex;justify-content:space-between;margin:3mm 0 1mm;font-size:6.8pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cuivre-fonce)}
+.projet .meta span:last-child{color:var(--vert)}
+.projet h3{font-size:11.5pt;font-weight:800;margin-bottom:1.2mm}
+.projet p{font-size:8.3pt;color:var(--gris);line-height:1.4}
+.projet .utile{margin-top:1.8mm;font-size:8pt;font-weight:700;color:var(--vert)}
+.honnete{margin:8mm 16mm 0;display:grid;grid-template-columns:10mm 1fr;gap:4mm;align-items:center;border:.35mm solid var(--trait);border-radius:4mm;padding:4.5mm 5mm;font-size:8.2pt;color:var(--gris);line-height:1.42}
+.honnete svg{width:10mm;height:10mm;color:var(--vert)}
+
+/* ============ P8 CONTACT ============ */
+.contact{background:radial-gradient(90% 60% at 50% 35%,#174433 0%,var(--nuit) 70%)}
+.contact .centre{position:relative;padding:30mm 16mm 0;text-align:center}
+.contact h2{font-size:38pt;font-weight:800;line-height:1.02;margin:4mm 0 5mm}
+.contact .chapo{margin:0 auto;font-size:11.5pt}
+.offert{position:relative;margin:12mm auto 0;display:inline-flex;align-items:center;gap:3mm;background:var(--cuivre);color:var(--nuit);font-weight:800;font-size:11pt;padding:4mm 7mm;border-radius:10mm}
+.offert svg{width:6mm;height:6mm}
+.coords{position:relative;margin:14mm 26mm 0;display:grid;grid-template-columns:1fr 36mm;gap:10mm;align-items:center;background:rgba(255,255,255,.06);border:.3mm solid rgba(240,168,120,.3);border-radius:5mm;padding:8mm}
+.coords ul{list-style:none}
+.coords li{display:grid;grid-template-columns:10mm 1fr;gap:4mm;align-items:center;margin-bottom:4mm;font-size:10pt}
+.coords li:last-child{margin-bottom:0}
+.coords .ic{width:10mm;height:10mm;border-radius:50%;background:var(--cuivre);display:grid;place-items:center;color:var(--nuit)}
+.coords .ic svg{width:5mm;height:5mm}
+.coords small{display:block;font-size:6.6pt;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.qr{width:36mm;height:36mm;background:#fff;border-radius:3mm;display:grid;place-items:center;text-align:center;color:#7a5200;font-size:7.5pt;font-weight:700}
+.qr+p{font-size:7pt;opacity:.7;text-align:center;margin-top:2mm}
+.suite{position:relative;margin:12mm 26mm 0;display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;text-align:center}
+.suite b{display:grid;place-items:center;width:11mm;height:11mm;margin:0 auto 2.5mm;border-radius:50%;border:.4mm solid var(--cuivre);color:var(--cuivre);font-size:11pt}
+.suite p{font-size:9pt;line-height:1.35;color:rgba(255,255,255,.85)}
+.contact .logo{position:relative;justify-content:center;margin-top:auto}
+.contact .mentions{position:relative;text-align:center;font-size:6.8pt;color:rgba(255,255,255,.55);padding:5mm 20mm 10mm;line-height:1.45}
+
+/* ================= VERSION 4 : THÈME CLAIR ET COLORÉ ================= */
+:root{--nuit:#0b5e44;--vert:#0e9f6e;--vert-clair:#e4f7ee;--cuivre:#ff8a3d;--cuivre-fonce:#f06a1c;--creme:#fff7ef;--encre:#123128;--gris:#53665d}
+.couv{background:radial-gradient(circle at 12% 18%,#ffd9bd 0,rgba(255,217,189,0) 38%),radial-gradient(circle at 92% 62%,#c9f0dc 0,rgba(201,240,220,0) 42%),radial-gradient(circle at 50% 45%,#fff1e3 0,rgba(255,241,227,0) 55%),#fffaf5;color:var(--encre)}
+.couv .sous{color:var(--gris)}
+.couv .logo small{color:var(--gris);opacity:1}
+.couv .pastille{background:var(--cuivre);border-color:var(--cuivre);color:#fff}
+.couv .bas{background:var(--vert);border-top:0}
+.couv .bas div{color:#fff}
+.couv .bas div+div{border-left:.3mm solid rgba(255,255,255,.3)}
+.couv .bas svg{color:#ffe0c9}
+.stat b{color:var(--vert)}
+.stat:nth-child(2) b{color:var(--cuivre-fonce)}
+.probleme{border-left-color:var(--cuivre)}
+.probleme .ic{background:var(--vert-clair);color:var(--vert)}
+.probleme:nth-child(even) .ic{background:#ffeadb;color:var(--cuivre-fonce)}
+.hero::before{background:linear-gradient(180deg,rgba(14,159,110,.1) 0%,rgba(11,110,79,.55) 42%,rgba(9,94,68,.94) 100%)}
+.compar th.nous,.compar td.nous{background:var(--vert)}
+.compar th.nous{color:#fff}
+.domaines div{background:var(--vert)}
+.domaines div:nth-child(even){background:var(--cuivre)}
+.domaines div:nth-child(even) b{color:#fff}
+.domaines b{color:#ffe0c9}
+.domaines p{color:rgba(255,255,255,.92)}
+.formule{background:var(--vert-clair)}
+.formule:last-child{background:#ffeadb}
+.formule.phare{background:var(--vert);box-shadow:0 3mm 9mm rgba(14,159,110,.35)}
+.formule .badge{background:var(--cuivre);color:#fff}
+.formule.phare .num,.formule.phare .prix{color:#ffe0c9}
+.formule.phare li::before{border-color:#ffe0c9}
+.formule.phare .pour{color:rgba(255,255,255,.88)}
+.formule.phare ul{border-color:rgba(255,255,255,.3)}
+.puces span{background:#fff;border:.3mm solid #c9ead9}
+.puces span:nth-child(3n+2){background:#fff4ec;border-color:#ffd4b5;color:var(--cuivre-fonce)}
+.encart{background:var(--cuivre);color:#fff}
+.exemples{background:var(--vert-clair)}
+.scenario{background:#fff;border:0;box-shadow:0 1.2mm 4mm rgba(14,94,68,.1)}
+.scenario .vig{background:radial-gradient(circle at 50% 45%,#fff4ea 0,#ffd9bd 80%)}
+.scenario:nth-child(2) .vig{background:radial-gradient(circle at 50% 45%,#f1fbf6 0,#bfe9d3 80%)}
+.scenario small{color:var(--cuivre-fonce)}
+.scenario p{color:var(--gris)}
+.mention-idee{color:var(--gris)}
+.etape .rond{background:var(--vert)}
+.etape:nth-child(n+3) .rond{background:var(--cuivre);box-shadow:0 0 0 .4mm var(--cuivre)}
+.livrables{background:var(--vert-clair)}
+.engag div:nth-child(2){border-color:var(--cuivre)}
+.citation{background:var(--cuivre);color:#fff}
+.citation::before{color:var(--vert)}
+.citation small{color:#fff;opacity:.9}
+.honnete{background:#fff}
+.contact{background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.18) 0,rgba(255,255,255,0) 40%),linear-gradient(160deg,#16b37f 0%,#0b8a5f 100%)}
+.contact em{color:#ffe0a8}
+.contact .surtitre{color:#ffe0c9}
+.offert{background:var(--cuivre);color:#fff}
+.coords{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35)}
+.coords .ic{background:#fff;color:var(--vert)}
+.coords small{opacity:.8}
+.suite b{border-color:#fff;color:#fff}
+.contact .mentions{color:rgba(255,255,255,.75)}
+.sombre .pied{color:rgba(255,255,255,.75)}
+.sombre .pied b{color:#fff}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="5" fill="#00573d" stroke="#f0a878" stroke-width="1.2"/><path d="M6 8h20v5h-7.5v12h-5V13H6z" fill="#f0a878"/></symbol>
+    <g id="pistes" fill="none" stroke="#0e9f6e" stroke-width="1.2" stroke-opacity=".28">
+      <path d="M0 60 H90 L115 85 H200 M0 120 H40 L65 145 H150 M560 50 H500 L475 75 H390 M560 140 H520 L495 165 H430 M0 690 H80 L105 665 H190 M560 700 H470 L445 725 H370 M0 770 H150 L175 745 H240 M560 780 H420"/>
+      <g fill="#ffffff" stroke-opacity=".6"><circle cx="200" cy="85" r="4"/><circle cx="150" cy="145" r="4"/><circle cx="390" cy="75" r="4"/><circle cx="430" cy="165" r="4"/><circle cx="190" cy="665" r="4"/><circle cx="370" cy="725" r="4"/><circle cx="240" cy="745" r="4"/><circle cx="420" cy="780" r="4"/></g>
+    </g>
+    <radialGradient id="halo"><stop offset="0" stop-color="#f0a878" stop-opacity=".42"/><stop offset="1" stop-color="#f0a878" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bois" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9773a"/><stop offset="1" stop-color="#a4501f"/></linearGradient>
+  </defs>
+</svg>
+
+<!-- ======================= P1 COUVERTURE ======================= -->
+<section class="page couv">
+  <svg class="circuit" viewBox="0 0 560 800" preserveAspectRatio="xMidYMid slice"><use href="#pistes"/></svg>
+  <div class="haut">
+    <div class="logo"><svg><use href="#logo"/></svg><span><b>TRWS</b><small>Électronique · Embarqué · 3D</small></span></div>
+    <span class="pastille">Escape games</span>
+  </div>
+
+  <svg class="illu" viewBox="0 0 400 300">
+    <circle cx="200" cy="165" r="150" fill="url(#halo)"/>
+    <g fill="none" stroke="#f0a878" stroke-width="2.2" stroke-opacity=".75">
+      <path d="M108 190 H60 L40 170 H0"/><path d="M108 225 H50 L32 243 H0"/><path d="M292 190 H340 L360 170 H400"/><path d="M292 225 H350 L368 243 H400"/>
+    </g>
+    <g fill="#0c1f18" stroke="#f0a878" stroke-width="2"><circle cx="40" cy="170" r="4.5"/><circle cx="32" cy="243" r="4.5"/><circle cx="360" cy="170" r="4.5"/><circle cx="368" cy="243" r="4.5"/></g>
+    <path d="M108 150 a92 44 0 0 1 184 0z" fill="url(#bois)" stroke="#f0a878" stroke-width="3"/>
+    <rect x="108" y="150" width="184" height="104" rx="6" fill="url(#bois)" stroke="#f0a878" stroke-width="3"/>
+    <g fill="#c8743f"><rect x="136" y="108" width="12" height="146"/><rect x="252" y="108" width="12" height="146"/></g>
+    <path d="M108 150 H292" stroke="#f0a878" stroke-width="3"/>
+    <rect x="166" y="164" width="68" height="76" rx="6" fill="#0c1f18" stroke="#f0a878" stroke-width="2"/>
+    <rect x="174" y="171" width="52" height="13" rx="2" fill="#123528"/>
+    <text x="200" y="181.5" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="10" fill="#5ee6a8" letter-spacing="3">4 7 _ _</text>
+    <g fill="#f0a878"><rect x="175" y="190" width="14" height="10" rx="2"/><rect x="193" y="190" width="14" height="10" rx="2"/><rect x="211" y="190" width="14" height="10" rx="2"/><rect x="175" y="204" width="14" height="10" rx="2"/><rect x="193" y="204" width="14" height="10" rx="2"/><rect x="211" y="204" width="14" height="10" rx="2"/><rect x="175" y="218" width="14" height="10" rx="2"/><rect x="193" y="218" width="14" height="10" rx="2"/><rect x="211" y="218" width="14" height="10" rx="2"/></g>
+    <circle cx="200" cy="234" r="2.6" fill="#5ee6a8"/>
+    <g transform="translate(272 84) rotate(12)"><path d="M10 26 V14 a14 14 0 0 1 28 0 V26" fill="none" stroke="#e8e2d6" stroke-width="6"/><rect x="0" y="24" width="48" height="40" rx="6" fill="#f0a878"/><circle cx="24" cy="40" r="5" fill="#0c1f18"/><rect x="21.5" y="42" width="5" height="12" rx="2" fill="#0c1f18"/></g>
+    <g transform="translate(86 72) rotate(-30)" fill="#f0a878"><circle cx="0" cy="0" r="14" fill="none" stroke="#f0a878" stroke-width="6"/><rect x="12" y="-3" width="54" height="6" rx="2"/><rect x="52" y="3" width="6" height="10"/><rect x="42" y="3" width="6" height="7"/></g>
+  </svg>
+
+  <h1>Des énigmes qui marchent<br><em>à chaque partie.</em></h1>
+  <p class="sous">Nous concevons, fabriquons et entretenons les mécanismes électroniques de vos salles. Une équipe d'étudiants ingénieurs de l'ENSEA, de la carte au boîtier.</p>
+
+  <div class="bas">
+    <div><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="9" r="1.3"/><circle cx="9" cy="15" r="1.3"/><circle cx="15" cy="15" r="1.3"/></svg>Énigmes sur mesure</div>
+    <div><svg class="ico" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Dépannage</div>
+    <div><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Suivi</div>
+  </div>
+</section>
+
+<!-- ======================= P2 VOS DÉFIS ======================= -->
+<section class="page creme defis">
+  <div class="entete">
+    <span class="surtitre">01 · Vos défis</span>
+    <h2 class="titre">Une énigme en panne,<br>c'est une <em>partie gâchée.</em></h2>
+    <p class="chapo">Le marché de l'escape game est exigeant : chaque créneau compte, chaque avis compte, et les joueurs ne refont jamais deux fois la même salle.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>1 sur 3</b><span>escape games a fermé en France depuis 2013.</span></div>
+    <div class="stat"><b>60 %</b><span>d'occupation sur la semaine au maximum : un créneau perdu ne se rattrape pas.</span></div>
+    <div class="stat"><b>30 à 60 k€</b><span>pour créer une nouvelle salle quand on est indépendant.</span></div>
+  </div>
+  <p class="source">Sources : businessornot.fr (octobre 2026) ; Toute la Franchise (données 2020). Estimations d'éditeurs, pas des statistiques officielles.</p>
+
+  <div class="problemes">
+    <div class="probleme">
+      <span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>
+      <div><h3>Les pannes</h3><p>Un capteur qui ne détecte plus, une serrure qui reste fermée : la partie s'arrête et l'avis en ligne s'en ressent.</p></div>
+      <div class="rep"><small>Notre réponse</small><p>Nous diagnostiquons, réparons et rendons vos mécanismes fiables.</p></div>
+    </div>
+    <div class="probleme">
+      <span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg></span>
+      <div><h3>Le renouvellement</h3><p>Pour faire revenir les joueurs, il faut du neuf. Mais reconstruire une salle entière coûte cher.</p></div>
+      <div class="rep"><small>Notre réponse</small><p>Nous ajoutons de nouvelles énigmes dans vos salles existantes.</p></div>
+    </div>
+    <div class="probleme">
+      <span class="ic"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+      <div><h3>La dépendance</h3><p>Chaque réparation ou modification passe par un fournisseur, souvent cher et loin de chez vous.</p></div>
+      <div class="rep"><small>Notre réponse</small><p>Nous vous livrons schémas, code et notice : vous restez autonome.</p></div>
+    </div>
+    <div class="probleme">
+      <span class="ic"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+      <div><h3>Le maître du jeu débordé</h3><p>Plusieurs salles à suivre, des remises à zéro à la main, des indices donnés au talkie.</p></div>
+      <div class="rep"><small>Notre réponse</small><p>Un écran de pilotage pour suivre, aider et réinitialiser chaque salle.</p></div>
+    </div>
+  </div>
+  <div class="pied"><span>TRWS · Plaquette escape games</span><b>02</b></div>
+</section>
+
+<!-- ======================= P3 POURQUOI NOUS ======================= -->
+<section class="page">
+  <div class="hero">
+    <span class="surtitre" style="color:var(--cuivre)">02 · Qui sommes-nous</span>
+    <h2 class="titre">Des ingénieurs en formation,<br>au service de <em style="color:var(--cuivre)">vos salles.</em></h2>
+    <p>TRWS réunit des étudiants de l'ENSEA, école d'ingénieurs en électronique, informatique et systèmes embarqués. Nous mettons ce que nous apprenons au service des escape games, avec la rigueur d'un bureau d'études et la souplesse d'une petite équipe.</p>
+  </div>
+
+  <div class="atouts">
+    <div class="atout"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><div><h3>Un seul interlocuteur</h3><p>Électronique, programmation et pièces 3D dans la même équipe, de l'idée à l'installation.</p></div></div>
+    <div class="atout"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><div><h3>Vous restez autonome</h3><p>Schémas, code et notice livrés à chaque projet. Votre équipe sait réparer.</p></div></div>
+    <div class="atout"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M10 21v-6h4v6"/></svg></span><div><h3>Vraiment sur mesure</h3><p>Chaque mécanisme part de votre scénario et se cache dans votre décor.</p></div></div>
+    <div class="atout"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-2.5-1.5c-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.9 2.5 2.1-1 2-2.5 2A2.6 2.6 0 0 1 9.5 15M12 6v1.5M12 16.5V18"/></svg></span><div><h3>Un tarif étudiant</h3><p>Des prix pensés pour les indépendants, avec un devis clair avant de commencer.</p></div></div>
+  </div>
+
+  <div class="compar">
+    <table>
+      <tr><th></th><th>Bricoler soi-même</th><th>Fabricant spécialisé</th><th class="nous">TRWS</th></tr>
+      <tr><td>Prix</td><td>Faible</td><td>Élevé</td><td class="nous">Tarif étudiant</td></tr>
+      <tr><td>Fiabilité</td><td>Fragile</td><td>Bonne</td><td class="nous">Testé avant installation</td></tr>
+      <tr><td>Sur mesure</td><td>Oui</td><td>Souvent sur catalogue</td><td class="nous">Oui</td></tr>
+      <tr><td>Autonomie</td><td>Totale</td><td>Dépendance au fournisseur</td><td class="nous">Schémas et code livrés</td></tr>
+    </table>
+  </div>
+  <div class="domaines">
+    <div><b>01</b><h3>Électronique</h3><p>Choix des composants, schéma, circuit imprimé, soudure et mesures.</p></div>
+    <div><b>02</b><h3>Embarqué</h3><p>Microcontrôleurs STM32, ESP32 et Arduino : capteurs, moteurs, radio.</p></div>
+    <div><b>03</b><h3>Informatique</h3><p>Écrans de pilotage, scripts et outils reliés à vos mécanismes.</p></div>
+    <div><b>04</b><h3>Mécanique 3D</h3><p>Supports, boîtiers et pièces qui cachent l'électronique.</p></div>
+  </div>
+  <div class="pied"><span>TRWS · Plaquette escape games</span><b>03</b></div>
+</section>
+
+<!-- ======================= P4 FORMULES ======================= -->
+<section class="page">
+  <div class="marge" style="padding-top:18mm">
+    <span class="surtitre">03 · Nos formules</span>
+    <h2 class="titre">Trois façons de<br><em>travailler ensemble.</em></h2>
+    <p class="chapo">Commencez petit avec un bilan, ou confiez-nous directement votre prochaine énigme.</p>
+  </div>
+
+  <div class="formules">
+    <div class="formule">
+      <span class="num">FORMULE 1</span>
+      <h3>Bilan technique</h3>
+      <p class="pour">Pour les gérants dont les énigmes tombent trop souvent en panne.</p>
+      <ul>
+        <li>Visite de vos salles</li>
+        <li>Test de chaque mécanisme</li>
+        <li>Rapport des points fragiles</li>
+        <li>Petites réparations sur place</li>
+      </ul>
+      <p class="prix">Forfait · <span class="aComp">[prix]</span></p>
+    </div>
+    <div class="formule phare">
+      <span class="badge">Le cœur de notre offre</span>
+      <span class="num">FORMULE 2</span>
+      <h3>Énigme sur mesure</h3>
+      <p class="pour">Pour renouveler une salle sans la reconstruire, ou en créer une nouvelle.</p>
+      <ul>
+        <li>Conception à partir de votre scénario</li>
+        <li>Prototype testé et corrigé</li>
+        <li>Boîtier 3D intégré au décor</li>
+        <li>Installation et formation de l'équipe</li>
+        <li>Schémas, code et notice</li>
+      </ul>
+      <p class="prix">Sur devis</p>
+    </div>
+    <div class="formule">
+      <span class="num">FORMULE 3</span>
+      <h3>Suivi</h3>
+      <p class="pour">Pour les sites qui veulent des salles prêtes chaque week-end.</p>
+      <ul>
+        <li>Contrôle régulier des mécanismes</li>
+        <li>Intervention en cas de panne</li>
+        <li>Petites améliorations au fil de l'eau</li>
+      </ul>
+      <p class="prix">Abonnement · <span class="aComp">[prix]</span></p>
+    </div>
+  </div>
+
+  <div class="techno">
+    <h3>Ce que nous savons intégrer dans vos énigmes</h3>
+    <div class="puces">
+      <span>Badges et lecteurs RFID</span><span>Ventouses électromagnétiques</span><span>Claviers à code</span><span>Capteurs de présence et de distance</span><span>Capteurs de lumière et de poids</span><span>Aimants et interrupteurs cachés</span><span>Moteurs et trappes</span><span>LED et éclairages</span><span>Sons et messages audio</span><span>Pilotage Wi-Fi (ESP32)</span><span>Microcontrôleurs STM32 et Arduino</span><span>Boîtiers imprimés en 3D</span>
+    </div>
+  </div>
+
+  <div class="encart">
+    <svg class="ico" viewBox="0 0 24 24" style="stroke-width:1.5"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
+    <div><b>Premier échange et devis gratuits</b><p>Racontez-nous votre salle : nous revenons vers vous avec une première idée de solution et un devis détaillé.</p></div>
+  </div>
+  <div class="pied"><span>TRWS · Plaquette escape games</span><b>04</b></div>
+</section>
+
+<!-- ======================= P5 EXEMPLES ======================= -->
+<section class="page exemples">
+  <svg class="circuit" viewBox="0 0 560 800" preserveAspectRatio="xMidYMid slice"><use href="#pistes"/></svg>
+  <div class="entete">
+    <span class="surtitre">04 · Idées d'énigmes</span>
+    <h2 class="titre">Ce que vivront<br><em>vos joueurs.</em></h2>
+    <p class="chapo">Trois exemples de ce que nous pouvons construire. Chaque énigme est ensuite adaptée à votre univers.</p>
+  </div>
+
+  <div class="scenarios">
+    <div class="scenario">
+      <div class="vig"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="url(#halo)"/><path d="M12 26a18 9 0 0 1 36 0z" fill="url(#bois)" stroke="#f0a878" stroke-width="1.2"/><rect x="12" y="26" width="36" height="22" rx="1.5" fill="url(#bois)" stroke="#f0a878" stroke-width="1.2"/><rect x="22" y="30" width="16" height="14" rx="1.5" fill="#0c1f18" stroke="#f0a878" stroke-width=".8"/><g fill="#f0a878"><rect x="24.5" y="32.5" width="3" height="2" rx=".5"/><rect x="28.5" y="32.5" width="3" height="2" rx=".5"/><rect x="32.5" y="32.5" width="3" height="2" rx=".5"/><rect x="24.5" y="36" width="3" height="2" rx=".5"/><rect x="28.5" y="36" width="3" height="2" rx=".5"/><rect x="32.5" y="36" width="3" height="2" rx=".5"/></g><circle cx="30" cy="41" r="1.3" fill="#5ee6a8"/></svg></div>
+      <div><h3>Le coffre à code</h3><div class="deux"><div><small>Ce que vit le joueur</small><p>Il trouve la combinaison, la tape sur un vieux clavier du décor… et entend le coffre se déverrouiller.</p></div><div><small>Ce qu'il y a dedans</small><p>Un clavier, un microcontrôleur et une ventouse électromagnétique, avec remise à zéro depuis l'accueil.</p></div></div></div>
+    </div>
+    <div class="scenario">
+      <div class="vig"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="url(#halo)"/><rect x="13" y="10" width="34" height="40" rx="1" fill="#8a5634" stroke="#f0a878" stroke-width="1.5"/><rect x="17" y="14" width="26" height="32" fill="#173d2e"/><ellipse cx="30" cy="34" rx="8" ry="10" fill="#0c1f18"/><circle cx="30" cy="24" r="6" fill="#0c1f18"/><circle cx="27.6" cy="23.5" r="1.3" fill="#ffd27a"/><circle cx="32.4" cy="23.5" r="1.3" fill="#ffd27a"/><path d="M8 54h44" stroke="#f0a878" stroke-width="1.2"/></svg></div>
+      <div><h3>Le portrait qui s'éveille</h3><div class="deux"><div><small>Ce que vit le joueur</small><p>Il pose les trois bons objets sur l'étagère : les yeux du tableau s'allument et révèlent un indice.</p></div><div><small>Ce qu'il y a dedans</small><p>Des badges RFID cachés dans les objets, des lecteurs sous l'étagère et des LED derrière la toile.</p></div></div></div>
+    </div>
+    <div class="scenario">
+      <div class="vig"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="url(#halo)"/><path d="M10 24a20 8 0 0 1 40 0v22H10z" fill="url(#bois)" stroke="#f0a878" stroke-width="1.2"/><circle cx="22" cy="35" r="7" fill="#0c1f18" stroke="#f0a878" stroke-width=".8"/><path d="M18 35h8M22 31v8M19 32l6 6M25 32l-6 6" stroke="#f0a878" stroke-width=".5"/><circle cx="39" cy="31" r="3" fill="#f0a878"/><circle cx="39" cy="40" r="3" fill="#f0a878"/><path d="M50 18q4 4 0 8M53 15q6 7 0 14" fill="none" stroke="#ffd27a" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <div><h3>La radio d'époque</h3><div class="deux"><div><small>Ce que vit le joueur</small><p>Il tourne les boutons jusqu'à la bonne fréquence : une voix grésillante donne la suite de l'aventure.</p></div><div><small>Ce qu'il y a dedans</small><p>Des potentiomètres lus par un microcontrôleur et un lecteur audio caché dans le poste.</p></div></div></div>
+    </div>
+  </div>
+  <p class="mention-idee">Ces trois énigmes sont des exemples d'idées, pas des réalisations déjà installées chez des clients.</p>
+  <div class="pied"><span>TRWS · Plaquette escape games</span><b>05</b></div>
+</section>
+
+<!-- ======================= P6 MÉTHODE ======================= -->
+<section class="page">
+  <div class="marge" style="padding-top:18mm">
+    <span class="surtitre">05 · Notre méthode</span>
+    <h2 class="titre">De votre idée à une énigme<br><em>installée et fiable.</em></h2>
+    <p class="chapo">Une méthode d'ingénieur, en quatre étapes, pour que rien ne soit laissé au hasard.</p>
+  </div>
+
+  <div class="frise">
+    <div class="etape"><div class="rond"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><small>ÉTAPE 1</small><h3>Comprendre</h3><p>Votre scénario, l'effet voulu, les contraintes de la salle et votre budget.</p></div>
+    <div class="etape"><div class="rond"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div><small>ÉTAPE 2</small><h3>Choisir</h3><p>Nous comparons les solutions et vous envoyons proposition et devis.</p></div>
+    <div class="etape"><div class="rond"><svg class="ico" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><small>ÉTAPE 3</small><h3>Fabriquer</h3><p>Prototype, tests, corrections, puis installation dans votre salle.</p></div>
+    <div class="etape"><div class="rond"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><small>ÉTAPE 4</small><h3>Transmettre</h3><p>Formation de votre équipe et remise de toute la documentation.</p></div>
+  </div>
+
+  <div class="livrables">
+    <h3>Ce que vous recevez à la fin</h3>
+    <div class="grille">
+      <div><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4v6H7zM14 9h3M14 12h3M14 15h3"/></svg>Les schémas électroniques</div>
+      <div><svg class="ico" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Le code commenté</div>
+      <div><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h6M8 13h6"/></svg>Une notice d'entretien</div>
+      <div><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Les fichiers 3D</div>
+    </div>
+  </div>
+
+  <div class="engag">
+    <div><h3>Fiabilité</h3><p>Chaque mécanisme est testé avant d'entrer dans votre salle, pour tenir partie après partie.</p></div>
+    <div><h3>Réactivité</h3><p>Une petite équipe proche de vous, qui répond vite quand une énigme a un souci.</p></div>
+    <div><h3>Transparence</h3><p>Un devis clair, des choix expliqués, et aucun code ni schéma gardé secret.</p></div>
+  </div>
+
+  <div class="citation">Une énigme réussie, c'est celle dont les joueurs se souviennent, et que le maître du jeu n'a jamais besoin de réparer.<small>Notre conviction</small></div>
+  <div class="pied"><span>TRWS · Plaquette escape games</span><b>06</b></div>
+</section>
+
+<!-- ======================= P7 PREUVES ======================= -->
+<section class="page creme">
+  <div class="marge" style="padding-top:18mm">
+    <span class="surtitre">06 · Nos réalisations</span>
+    <h2 class="titre">Ce que nous savons<br><em>déjà construire.</em></h2>
+    <p class="chapo">Quatre projets menés pendant notre formation. Ce sont les mêmes briques que celles de vos énigmes : capteurs, moteurs, son, liaisons sans fil, pièces 3D.</p>
+  </div>
+
+  <div class="projets">
+    <div class="projet">
+      <img src="../Projects lists to build portfolio/site-web-portfolio/images/intercom-v1.jpg" alt="Cartes de l'intercom Bluetooth">
+      <div class="meta"><span>ENSEA · 2025</span><span>Son · Bluetooth</span></div>
+      <h3>Intercom Bluetooth de casque moto</h3>
+      <p>Carte audio compacte avec module BM83 et recharge USB-C, conçue et fabriquée en deux versions.</p>
+      <p class="utile">→ Pour vous : du son caché dans le décor.</p>
+    </div>
+    <div class="projet">
+      <img src="../Projects lists to build portfolio/site-web-portfolio/images/drone-cablage.jpg" alt="Câblage du drone">
+      <div class="meta"><span>BTS SNEC · 2023</span><span>Capteurs · moteurs</span></div>
+      <h3>Drone de livraison médicale</h3>
+      <p>Câblage d'un octocoptère et carte de détection optique avec filtre à 500 Hz et commande moteur.</p>
+      <p class="utile">→ Pour vous : détecter une action et déclencher un mécanisme.</p>
+    </div>
+    <div class="projet">
+      <img src="../Projects lists to build portfolio/site-web-portfolio/images/cartographie-montage.jpg" alt="Montage de cartographie 2D">
+      <div class="meta"><span>ENSEA · 2025</span><span>Capteurs · 3D · Python</span></div>
+      <h3>Cartographie d'une pièce en 2D</h3>
+      <p>Capteur de distance sur moteur pas à pas, pièces modélisées en 3D, plan tracé en direct sur ordinateur.</p>
+      <p class="utile">→ Pour vous : savoir où sont les joueurs et l'afficher.</p>
+    </div>
+    <div class="projet">
+      <img src="../Projects lists to build portfolio/site-web-portfolio/images/voiture-chassis.jpg" alt="Châssis de la voiture radiocommandée">
+      <div class="meta"><span>ENSEA · 2025</span><span>STM32 · Wi-Fi</span></div>
+      <h3>Voiture radiocommandée avec caméra</h3>
+      <p>Moteur 24 V commandé par STM32, caméra ESP32 consultable depuis un navigateur.</p>
+      <p class="utile">→ Pour vous : piloter et surveiller une salle à distance.</p>
+    </div>
+  </div>
+
+  <div class="honnete">
+    <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+    <p>Ces projets ont été réalisés en formation à l'ENSEA et en BTS SNEC, pas pour des clients. Certains sont des prototypes : la deuxième carte de l'intercom, par exemple, est partiellement fonctionnelle. Le détail de chaque projet est sur notre site.</p>
+  </div>
+  <div class="pied"><span>TRWS · Plaquette escape games</span><b>07</b></div>
+</section>
+
+<!-- ======================= P8 CONTACT ======================= -->
+<section class="page sombre contact">
+  <div class="centre">
+    <span class="surtitre">Parlons de votre salle</span>
+    <h2>Une énigme en tête ?<br><em>Construisons-la.</em></h2>
+    <p class="chapo">Décrivez-nous votre scénario, votre salle ou la panne qui vous agace. Nous revenons vers vous avec une première solution.</p>
+    <span class="offert"><svg class="ico" viewBox="0 0 24 24" style="stroke-width:2.2"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z"/></svg>Premier échange et devis gratuits</span>
+  </div>
+
+  <div class="coords">
+    <ul>
+      <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>E-mail</small><span class="aComp">[e-mail à compléter]</span></span></li>
+      <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Téléphone</small><span class="aComp">[téléphone à compléter]</span></span></li>
+      <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span><small>Site web</small><span class="aComp">[adresse du site à compléter]</span></span></li>
+      <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Zone d'intervention</small><span class="aComp">[ville à compléter]</span> et alentours</span></li>
+    </ul>
+    <div><div class="qr">[QR code<br>du site]</div><p>Nos projets en détail</p></div>
+  </div>
+
+  <div class="suite">
+    <div><b>1</b><p>Vous nous écrivez ou nous appelez</p></div>
+    <div><b>2</b><p>Nous venons voir votre salle</p></div>
+    <div><b>3</b><p>Vous recevez une proposition et un devis</p></div>
+  </div>
+
+  <div class="logo"><svg><use href="#logo"/></svg><span><b>TRWS</b><small>Électronique · Embarqué · 3D</small></span></div>
+  <p class="mentions">TRWS, structure d'étudiants ingénieurs de l'ENSEA · <span class="aComp">[statut juridique et SIRET à compléter]</span><br>Les projets présentés sont des projets de formation, pas des missions réalisées pour des clients.</p>
+</section>
+
+</body>
+</html>

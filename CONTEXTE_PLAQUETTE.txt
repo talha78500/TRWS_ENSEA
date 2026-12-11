@@ -1,0 +1,128 @@
+CONTEXTE DU PROJET TRWS - pour créer la plaquette / le flyer
+=============================================================
+Écrit le 09/12/2026 pour qu'une nouvelle conversation Claude puisse reprendre le travail.
+
+
+1. QUI / QUOI
+-------------
+Talha Fayyaz, étudiant à l'ENSEA (école d'ingénieurs, spécialité systèmes embarqués),
+monte une petite structure de conseil étudiante appelée "TRWS".
+Services proposés : électronique, systèmes embarqués, informatique, conception mécanique 3D.
+Le nom "TRWS" vient du nom du dossier : il n'est pas encore confirmé définitivement.
+
+Ce qui existe déjà : un SITE WEB PORTFOLIO (en français) qui présente des projets
+d'étudiants de l'ENSEA comme preuve de ce que l'équipe sait faire.
+
+
+2. OBJECTIF MAINTENANT
+----------------------
+Créer une PLAQUETTE / un FLYER commercial bien fait, cohérent avec le site web
+(même nom, mêmes services, mêmes couleurs, mêmes projets).
+Langue : français.
+
+
+3. OÙ SONT LES FICHIERS
+-----------------------
+Dossier du projet : C:\Users\Talha\Consulting_TRWS_ENSEA
+(dépôt GitHub : talha78500/TRWS_ENSEA)
+
+  Partie Commerciale\Projects lists to build portfolio\
+      -> les rapports et présentations PDF des projets étudiants (sources)
+         - projet_intercom.pdf
+         - REVUE YACOUB version 2.pptx.pdf   (drone médical)
+         - Rapport_Projet_GOMES_GRANCHO_Loick_BOUIDDOUH_Fayçal.pdf  (cartographie 2D)
+         - Présentation projet 1A.pdf
+         - cohoma.pdf et cohoma 2.pdf   (PAS ENCORE sur le site, à lire)
+
+  Partie Commerciale\Projects lists to build portfolio\site-web-portfolio\
+      -> le site web (HTML/CSS/JS, aucune installation : double-cliquer index.html)
+         - contenu\projets.js : tous les textes des projets
+         - contenu\site.js    : nom, services, coordonnées (vides pour l'instant)
+         - images\            : toutes les photos des projets (réutilisables pour le flyer)
+         - css\style.css      : les couleurs
+         - fonts\archivo.woff2 : la police (Archivo, licence libre OFL)
+
+
+4. IDENTITÉ VISUELLE (à reprendre sur le flyer)
+-----------------------------------------------
+Thème : un circuit imprimé.
+  Vert foncé (vernis du PCB)  #00573d   -> couleur principale
+  Vert clair                  #e3f0e9   -> fonds
+  Cuivre                      #f0a878   -> boutons / accents
+  Encre (texte)               #10231c
+  Gris (texte secondaire)     #4c5f57
+Police : Archivo (titres en gras, un peu élargis).
+
+
+5. LES TEXTES DU SITE
+---------------------
+Titre principal :
+  "De l'idée au prototype, en électronique et en informatique"
+Accroche :
+  "Nous vous aidons à concevoir des cartes, programmer des systèmes embarqués
+   et développer les logiciels qui vont avec."
+
+Les 4 services :
+  - Électronique et cartes : choix des composants, schéma, routage du circuit
+    imprimé, soudure et mesures sur banc.
+  - Systèmes embarqués : programmation de microcontrôleurs STM32, ESP32 et Arduino :
+    capteurs, moteurs, liaisons radio.
+  - Informatique : scripts Python, acquisition et affichage de données, outils qui
+    relient un montage à un ordinateur.
+  - Conception mécanique 3D : modélisation des supports, boîtiers et pièces de
+    transmission autour de l'électronique.
+
+La méthode en 4 étapes :
+  1. Comprendre  - nous précisons avec vous le besoin, les contraintes et le budget.
+  2. Choisir     - nous comparons les solutions et les composants avant de concevoir.
+  3. Fabriquer   - nous réalisons un prototype, puis nous le mesurons et le corrigeons.
+  4. Transmettre - vous recevez les schémas, le code et la documentation.
+
+
+6. LES 4 PROJETS DÉJÀ SUR LE SITE
+---------------------------------
+a) Intercom Bluetooth pour casque de moto (ENSEA, semestre 6, 2025)
+   Carte compacte pour musique et appels depuis le casque. Module BM83, USB-C,
+   2 versions de carte fabriquées (4 couches puis 2 couches). La 2e est
+   partiellement fonctionnelle : un PC la détecte et s'y connecte en Bluetooth.
+   Photos : intercom-v1.jpg, intercom-v2.jpg
+
+b) Drone de livraison de kit médical (BTS SNEC Rennes, 2023, Yacoub Abdoulkader)
+   Octocoptère pour apporter un défibrillateur. Contrôleur Pixhawk Cube, carte de
+   train d'atterrissage (capteur optique, filtre 500 Hz, ATmega328P, pont en H).
+   Photos : drone-cablage.jpg (la plus belle), drone-structure.jpg, drone-prototype.jpg,
+            drone-filtre.jpg, drone-routage.jpg
+
+c) Cartographie d'une pièce en 2D (ENSEA, 1re année, 2025)
+   Capteur VL53L1X sur moteur pas à pas, balayage 360°, pièces modélisées sous
+   Onshape, script Python qui trace le plan en direct.
+   Photos : cartographie-montage.jpg, cartographie-support.jpg, cartographie-poulie.jpg
+
+d) Voiture radiocommandée avec caméra (ENSEA, semestre 6, 2025)
+   Châssis aluminium, moteur 24 V, STM32L476 + double pont en H, caméra ESP32-CAM
+   visible dans un navigateur.
+   Photos : voiture-carrosserie.jpg, voiture-chassis.jpg, voiture-camera.jpg,
+            voiture-oscilloscope.jpg, voiture-cao.jpg
+
+Le détail complet (équipes, chiffres, outils) est dans contenu\projets.js.
+
+
+7. RÈGLES IMPORTANTES (honnêteté)
+---------------------------------
+- Ce sont des PROJETS DE FORMATION d'étudiants, PAS des missions pour des clients.
+  Le flyer ne doit pas faire croire le contraire.
+- N'affirmer que ce que les documents sources prouvent (ex. l'intercom est
+  "partiellement fonctionnel", ne pas dire "produit fini").
+- Les étudiants cités n'ont pas encore donné leur accord pour leur nom et leurs photos :
+  à demander avant d'imprimer / diffuser.
+
+
+8. CE QUI MANQUE (à demander à Talha)
+-------------------------------------
+- E-mail de contact, téléphone, ville, LinkedIn : vides pour l'instant.
+- Adresse du site web : le site n'est pas encore en ligne.
+- Logo : il n'y a qu'une petite icône (images\icone.svg), pas de vrai logo.
+- Le nom "TRWS" est-il définitif ? Que veut-il dire ?
+- Format du flyer : A5 recto/verso ? plaquette A4 pliée en 3 ? À qui il est
+  destiné (entreprises, start-ups, particuliers) ?
+- Les projets cohoma (cohoma.pdf, cohoma 2.pdf) sont à lire et peut-être à ajouter.

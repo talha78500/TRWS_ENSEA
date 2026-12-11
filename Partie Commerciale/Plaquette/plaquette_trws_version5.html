@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Plaquette TRWS - version 5</title>
+<!--
+  Plaquette commerciale TRWS, version 5 : généraliste (plus de ciblage escape game).
+  Idée : chaque réalisation est montrée en grand, avec un encart « Et chez vous ? »
+  qui donne des pistes d'adaptation dans plusieurs secteurs. Le client imagine la sienne.
+  Format : livret A4 portrait de 8 pages.
+  Ordre : 1 couverture · 2 qui sommes-nous · 3 à 6 une réalisation par page
+          7 travaillons ensemble · 8 contact
+  Les textes entre [crochets] sont à compléter.
+-->
+<style>
+@font-face{font-family:Archivo;src:url("../Projects lists to build portfolio/site-web-portfolio/fonts/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@page{size:210mm 297mm;margin:0}
+:root{
+  --vert:#0e9f6e; --vert-fonce:#0b5e44; --vert-clair:#e4f7ee;
+  --orange:#ff8a3d; --orange-fonce:#f06a1c; --orange-clair:#ffeadb;
+  --creme:#fff7ef; --encre:#123128; --gris:#53665d; --trait:#dfe6e2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#7d8580}
+body{font-family:Archivo,Arial,sans-serif;color:var(--encre);font-size:9.4pt;line-height:1.46;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff;margin:10mm auto;break-after:page;display:flex;flex-direction:column}
+@media print{html,body{background:#fff}.page{margin:0}}
+.creme{background:var(--creme)}
+h1,h2,h3{font-stretch:112%;letter-spacing:-.02em;line-height:1.05}
+em{font-style:normal;color:var(--orange-fonce)}
+.aComp{background:#fff3c4;color:#7a5200;padding:0 1.2mm;border-radius:.8mm;font-weight:600}
+svg.ico{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.marge{padding:0 16mm}
+.circuit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+.surtitre{display:inline-flex;align-items:center;gap:2.5mm;font-size:7.8pt;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-fonce)}
+.surtitre::before{content:"";width:9mm;height:.7mm;background:currentColor;border-radius:1mm}
+.titre{font-size:29pt;font-weight:800;margin:3mm 0 3.5mm}
+.chapo{font-size:10.8pt;line-height:1.5;color:var(--gris);max-width:165mm}
+.pied{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:0 16mm 8mm;font-size:7pt;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.pied b{color:var(--orange-fonce);font-size:9pt;letter-spacing:.05em}
+
+.logo{display:flex;align-items:center;gap:3mm}
+.logo svg{width:12mm;height:12mm}
+.logo b{font-size:22pt;font-weight:800;font-stretch:125%;letter-spacing:.05em;line-height:1}
+.logo small{display:block;font-size:6.4pt;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gris);font-stretch:100%;margin-top:1.2mm}
+
+/* ============ P1 COUVERTURE ============ */
+.couv{background:radial-gradient(circle at 12% 18%,#ffd9bd 0,rgba(255,217,189,0) 38%),radial-gradient(circle at 92% 60%,#c9f0dc 0,rgba(201,240,220,0) 42%),radial-gradient(circle at 50% 42%,#fff1e3 0,rgba(255,241,227,0) 55%),#fffaf5}
+.couv .haut{display:flex;justify-content:space-between;align-items:center;padding:16mm 16mm 0;position:relative}
+.pastille{background:var(--orange);color:#fff;border-radius:6mm;padding:1.8mm 4.2mm;font-size:7.4pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.couv .illu{position:relative;width:156mm;height:117mm;margin:8mm auto 0;display:block}
+.couv h1{position:relative;font-size:46pt;font-weight:800;text-align:center;line-height:1;margin-top:4mm}
+.couv .sous{position:relative;text-align:center;font-size:12pt;color:var(--gris);margin:6mm auto 0;max-width:150mm;line-height:1.45}
+.couv .bas{position:relative;margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);background:var(--vert);color:#fff}
+.couv .bas div{padding:6mm 3mm 7mm;text-align:center}
+.couv .bas div+div{border-left:.3mm solid rgba(255,255,255,.3)}
+.couv .bas svg{display:block;margin:0 auto 2mm;width:7mm;height:7mm;color:#ffe0c9}
+.couv .bas b{display:block;font-size:8.2pt;letter-spacing:.1em;text-transform:uppercase}
+.couv .bas span{display:block;font-size:7.2pt;opacity:.85;margin-top:1mm;line-height:1.3}
+
+/* ============ P2 QUI SOMMES-NOUS ============ */
+.bandeau{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:1.2mm;height:64mm}
+.bandeau img{width:100%;height:100%;object-fit:cover;display:block}
+.pourqui{display:flex;flex-wrap:wrap;gap:2mm;margin-top:4mm}
+.pourqui span{background:var(--vert-clair);color:var(--vert-fonce);border-radius:5mm;padding:1.4mm 3.4mm;font-size:8pt;font-weight:650}
+.pourqui span:nth-child(even){background:var(--orange-clair);color:var(--orange-fonce)}
+.pourqui .lbl{background:none !important;color:var(--encre) !important;padding-left:0;font-weight:800}
+.atouts{display:grid;grid-template-columns:1fr 1fr;gap:5mm 8mm;margin:8mm 16mm 0}
+.atout{display:grid;grid-template-columns:12mm 1fr;gap:4mm;align-items:start}
+.atout .ic{width:12mm;height:12mm;border-radius:3mm;background:var(--vert-clair);display:grid;place-items:center;color:var(--vert)}
+.atout:nth-child(2) .ic,.atout:nth-child(3) .ic{background:var(--orange-clair);color:var(--orange-fonce)}
+.atout .ic svg{width:6.5mm;height:6.5mm}
+.atout h3{font-size:10.4pt;font-weight:750;margin-bottom:.8mm}
+.atout p{font-size:8.6pt;color:var(--gris);line-height:1.4}
+.lecture{margin:9mm 16mm 0;background:var(--vert);color:#fff;border-radius:5mm;padding:7mm 7mm 6.5mm}
+.lecture h3{font-size:14pt;font-weight:800;margin-bottom:1.5mm}
+.lecture>p{font-size:9pt;opacity:.92;margin-bottom:5mm}
+.flux{display:grid;grid-template-columns:1fr 6mm 1fr 6mm 1fr;align-items:stretch}
+.flux .bloc{background:rgba(255,255,255,.14);border-radius:3mm;padding:3.5mm 3.5mm 3.2mm}
+.flux .bloc.fort{background:var(--orange)}
+.flux .bloc small{display:block;font-size:6.8pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-bottom:1mm}
+.flux .bloc b{display:block;font-size:10pt;margin-bottom:.6mm}
+.flux .bloc span{font-size:7.9pt;opacity:.92;line-height:1.35;display:block}
+.flux .fl{display:grid;place-items:center;color:#ffe0c9;font-size:13pt;font-weight:800}
+
+/* ============ PAGES RÉALISATION ============ */
+.real .entete{padding:13mm 16mm 0}
+.real .ligne{display:flex;align-items:center;gap:3mm;flex-wrap:wrap}
+.tag-form{font-size:6.8pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);border:.3mm solid var(--trait);background:#fff;border-radius:4mm;padding:.9mm 2.6mm}
+.real .titre{font-size:25pt;margin:2.5mm 0 2mm}
+.real .chapo{font-size:10.2pt}
+.galerie{margin:5.5mm 16mm 0;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:42mm 42mm;gap:3mm}
+.galerie img{width:100%;height:100%;object-fit:cover;border-radius:3.5mm;display:block}
+.galerie .grande{grid-row:1/3}
+.chiffres{border-radius:3.5mm;background:var(--vert);color:#fff;padding:3.5mm 4mm;display:flex;flex-direction:column;justify-content:center;gap:2mm}
+.real:nth-of-type(odd) .chiffres{background:var(--orange)}
+.chiffres div b{font-size:14pt;font-weight:800;font-stretch:112%;line-height:1;display:block}
+.chiffres div span{font-size:7.2pt;opacity:.92;line-height:1.2;display:block}
+.detail{margin:6mm 16mm 0;display:grid;grid-template-columns:1fr 1.15fr;gap:8mm}
+.detail h3{font-size:8pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--vert);margin-bottom:1.5mm}
+.detail p{font-size:8.7pt;color:var(--gris);line-height:1.45;margin-bottom:3.5mm}
+.detail ul{list-style:none}
+.detail li{font-size:8.6pt;line-height:1.4;padding-left:5mm;position:relative;margin-bottom:1.8mm;color:var(--encre)}
+.detail li::before{content:"";position:absolute;left:0;top:1.1mm;width:2.6mm;height:1.4mm;border-left:.5mm solid var(--vert);border-bottom:.5mm solid var(--vert);transform:rotate(-45deg)}
+.outils{margin:1mm 16mm 0;display:flex;flex-wrap:wrap;gap:1.6mm}
+.outils span{font-size:7.4pt;font-weight:650;color:var(--vert-fonce);background:var(--vert-clair);border-radius:4mm;padding:1mm 2.8mm}
+.chezvous{margin:6mm 16mm 0;border-radius:5mm;background:var(--orange-clair);padding:5.5mm 6mm 5mm;position:relative}
+.real:nth-of-type(odd) .chezvous{background:var(--vert-clair)}
+.chezvous .tete{display:flex;align-items:baseline;gap:3mm;flex-wrap:wrap;margin-bottom:1mm}
+.chezvous h3{font-size:15pt;font-weight:800;color:var(--orange-fonce)}
+.real:nth-of-type(odd) .chezvous h3{color:var(--vert)}
+.chezvous .brique{font-size:8.8pt;color:var(--encre);margin-bottom:3.5mm}
+.idees{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm}
+.idee{background:#fff;border-radius:3mm;padding:2.8mm 3.4mm;display:grid;grid-template-columns:8mm 1fr;gap:2.6mm;align-items:center}
+.idee svg{width:8mm;height:8mm;color:var(--orange-fonce)}
+.real:nth-of-type(odd) .idee svg{color:var(--vert)}
+.idee small{display:block;font-size:6.4pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.idee span{display:block;font-size:8.5pt;font-weight:650;line-height:1.3}
+.chezvous .fin{margin-top:3.5mm;font-size:8.6pt;font-weight:700;color:var(--encre)}
+
+/* ============ P7 TRAVAILLONS ENSEMBLE ============ */
+.formules{display:grid;grid-template-columns:repeat(3,1fr);gap:4.5mm;margin:8mm 16mm 0}
+.formule{border-radius:4.5mm;padding:7mm 5mm 6mm;background:var(--vert-clair);display:flex;flex-direction:column;position:relative}
+.formule:last-child{background:var(--orange-clair)}
+.formule.phare{background:var(--vert);color:#fff;transform:translateY(-3mm);box-shadow:0 3mm 9mm rgba(14,159,110,.35)}
+.formule .badge{position:absolute;top:-3.2mm;left:50%;transform:translateX(-50%);background:var(--orange);color:#fff;font-size:6.6pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:1.2mm 3mm;border-radius:4mm;white-space:nowrap}
+.formule .num{font-size:8pt;font-weight:800;letter-spacing:.16em;color:var(--orange-fonce)}
+.formule.phare .num{color:#ffe0c9}
+.formule h3{font-size:14.5pt;font-weight:800;margin:1.5mm 0 2mm;line-height:1.08}
+.formule .pour{font-size:8.2pt;color:var(--gris);line-height:1.38;min-height:14mm}
+.formule.phare .pour{color:rgba(255,255,255,.9)}
+.formule ul{list-style:none;margin:3mm 0 0;border-top:.3mm solid rgba(18,49,40,.12);padding-top:3.5mm}
+.formule.phare ul{border-color:rgba(255,255,255,.3)}
+.formule li{font-size:8.2pt;line-height:1.35;padding-left:5mm;position:relative;margin-bottom:2mm}
+.formule li::before{content:"";position:absolute;left:0;top:1.1mm;width:2.6mm;height:1.4mm;border-left:.5mm solid var(--vert);border-bottom:.5mm solid var(--vert);transform:rotate(-45deg)}
+.formule.phare li::before{border-color:#ffe0c9}
+.formule .prix{margin-top:auto;padding-top:3mm;font-size:8pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--vert)}
+.formule.phare .prix{color:#ffe0c9}
+.frise{margin:8mm 16mm 0;display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;position:relative}
+.frise::before{content:"";position:absolute;top:8mm;left:10%;right:10%;height:.8mm;background:linear-gradient(90deg,var(--vert),var(--orange))}
+.etape{text-align:center;position:relative}
+.etape .rond{width:16mm;height:16mm;border-radius:50%;margin:0 auto 3mm;display:grid;place-items:center;background:var(--vert);color:#fff;border:1.3mm solid #fff;box-shadow:0 0 0 .4mm var(--vert)}
+.etape:nth-child(n+3) .rond{background:var(--orange);box-shadow:0 0 0 .4mm var(--orange)}
+.etape .rond svg{width:7mm;height:7mm}
+.etape h3{font-size:11.5pt;font-weight:800;margin-bottom:1.5mm}
+.etape p{font-size:8.2pt;color:var(--gris);line-height:1.4}
+.engag{margin:7mm 16mm 0;display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+.engag div{border-top:1mm solid var(--vert);padding-top:3.5mm}
+.engag div:nth-child(2){border-color:var(--orange)}
+.engag h3{font-size:11.5pt;font-weight:800;margin-bottom:1.5mm}
+.engag p{font-size:8.5pt;color:var(--gris);line-height:1.42}
+
+.livrables{margin:7mm 16mm 0;background:var(--vert-clair);border-radius:4.5mm;padding:6mm 7mm 5.5mm}
+.livrables h3{font-size:11.5pt;font-weight:800;margin-bottom:4mm}
+.livrables .grille{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+.livrables .grille div{text-align:center;font-size:8.4pt;font-weight:650}
+.livrables .grille svg{display:block;width:10mm;height:10mm;margin:0 auto 2mm;color:var(--vert)}
+.livrables .grille div:nth-child(even) svg{color:var(--orange-fonce)}
+/* ============ P8 CONTACT ============ */
+.contact{background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.18) 0,rgba(255,255,255,0) 40%),linear-gradient(160deg,#16b37f 0%,#0b8a5f 100%);color:#fff}
+.contact .centre{padding:28mm 16mm 0;text-align:center}
+.contact .surtitre{color:#ffe0c9}
+.contact h2{font-size:38pt;font-weight:800;line-height:1.02;margin:4mm 0 5mm}
+.contact h2 em{color:#ffe0a8}
+.contact .chapo{margin:0 auto;font-size:11.5pt;color:rgba(255,255,255,.9)}
+.offert{margin:11mm auto 0;display:inline-flex;align-items:center;gap:3mm;background:var(--orange);color:#fff;font-weight:800;font-size:11pt;padding:4mm 7mm;border-radius:10mm;box-shadow:0 2mm 6mm rgba(0,0,0,.15)}
+.offert svg{width:6mm;height:6mm}
+.coords{margin:13mm 26mm 0;display:grid;grid-template-columns:1fr 36mm;gap:10mm;align-items:center;background:rgba(255,255,255,.14);border:.3mm solid rgba(255,255,255,.35);border-radius:5mm;padding:8mm}
+.coords ul{list-style:none}
+.coords li{display:grid;grid-template-columns:10mm 1fr;gap:4mm;align-items:center;margin-bottom:4mm;font-size:10pt}
+.coords li:last-child{margin-bottom:0}
+.coords .ic{width:10mm;height:10mm;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--vert)}
+.coords .ic svg{width:5mm;height:5mm}
+.coords small{display:block;font-size:6.6pt;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.qr{width:36mm;height:36mm;background:#fff;border-radius:3mm;display:grid;place-items:center;text-align:center;color:#7a5200;font-size:7.5pt;font-weight:700}
+.qr+p{font-size:7pt;opacity:.8;text-align:center;margin-top:2mm}
+.suite{margin:12mm 26mm 0;display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;text-align:center}
+.suite b{display:grid;place-items:center;width:11mm;height:11mm;margin:0 auto 2.5mm;border-radius:50%;border:.4mm solid #fff;font-size:11pt}
+.suite p{font-size:9pt;line-height:1.35;color:rgba(255,255,255,.9)}
+.contact .logo{justify-content:center;margin-top:auto}
+.contact .logo small{color:rgba(255,255,255,.8)}
+.contact .mentions{text-align:center;font-size:6.8pt;color:rgba(255,255,255,.78);padding:5mm 20mm 10mm;line-height:1.45}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="5" fill="#0b5e44" stroke="#ff8a3d" stroke-width="1.2"/><path d="M6 8h20v5h-7.5v12h-5V13H6z" fill="#ff8a3d"/></symbol>
+    <g id="pistes" fill="none" stroke="#0e9f6e" stroke-width="1.2" stroke-opacity=".26">
+      <path d="M0 60 H90 L115 85 H200 M0 120 H40 L65 145 H150 M560 50 H500 L475 75 H390 M560 140 H520 L495 165 H430 M0 690 H80 L105 665 H190 M560 700 H470 L445 725 H370"/>
+      <g fill="#fffaf5" stroke-opacity=".6"><circle cx="200" cy="85" r="4"/><circle cx="150" cy="145" r="4"/><circle cx="390" cy="75" r="4"/><circle cx="430" cy="165" r="4"/><circle cx="190" cy="665" r="4"/><circle cx="370" cy="725" r="4"/></g>
+    </g>
+    <radialGradient id="halo"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".3"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
+    <!-- petites icônes réutilisées dans les encarts « Et chez vous ? » -->
+    <symbol id="i-musee" viewBox="0 0 24 24"><path d="M3 21h18M4 10h16M12 3l9 5H3z M6 10v8M10 10v8M14 10v8M18 10v8"/></symbol>
+    <symbol id="i-boutique" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M9 20v-6h6v6"/></symbol>
+    <symbol id="i-equipe" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5"/></symbol>
+    <symbol id="i-objet" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 17h4M3 9a9 9 0 0 1 0 6M21 9a9 9 0 0 1 0 6"/></symbol>
+    <symbol id="i-usine" viewBox="0 0 24 24"><path d="M3 21V10l6 4V10l6 4V5h6v16z"/><path d="M7 18h2M12 18h2M17 18h2"/></symbol>
+    <symbol id="i-porte" viewBox="0 0 24 24"><path d="M5 21V4h14v17M3 21h18"/><circle cx="15" cy="13" r="1"/></symbol>
+    <symbol id="i-colis" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5M8 5.2l8 4.6"/></symbol>
+    <symbol id="i-plante" viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4 3-7 8-7 0 4-3 7-8 7zM12 15c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z"/></symbol>
+    <symbol id="i-labo" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></symbol>
+    <symbol id="i-cuve" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 12h14M9 16h6"/></symbol>
+    <symbol id="i-regle" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></symbol>
+    <symbol id="i-plan" viewBox="0 0 24 24"><path d="M3 4h18v16H3z"/><path d="M3 11h8V4M11 11v9M15 4v7h6"/></symbol>
+    <symbol id="i-robot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="10" rx="2"/><circle cx="9.5" cy="13" r="1.3"/><circle cx="14.5" cy="13" r="1.3"/><path d="M12 4v4M7 21v-3M17 21v-3"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+    <symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+    <symbol id="i-moteur" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+  </defs>
+</svg>
+
+<!-- ======================= P1 COUVERTURE ======================= -->
+<section class="page couv">
+  <svg class="circuit" viewBox="0 0 560 800" preserveAspectRatio="xMidYMid slice"><use href="#pistes"/></svg>
+  <div class="haut">
+    <div class="logo"><svg><use href="#logo"/></svg><span><b>TRWS</b><small>Électronique · Embarqué · 3D</small></span></div>
+    <span class="pastille">Étudiants ingénieurs ENSEA</span>
+  </div>
+
+  <svg class="illu" viewBox="0 0 400 300">
+    <circle cx="200" cy="160" r="150" fill="url(#halo)"/>
+    <!-- pistes vers les fonctions -->
+    <g fill="none" stroke="#0e9f6e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M120 160 H104 L84 128"/><path d="M120 215 H104 L84 222"/><path d="M280 160 H296 L316 128"/><path d="M280 215 H296 L316 222"/>
+    </g>
+    <!-- ampoule = l'idée -->
+    <path d="M200 95 V112" stroke="#ff8a3d" stroke-width="3.5"/>
+    <g stroke="#ff8a3d" stroke-width="3.5" stroke-linecap="round"><path d="M200 12 V2"/><path d="M162 28 L154 21"/><path d="M238 28 L246 21"/><path d="M152 62 H142"/><path d="M248 62 H258"/></g>
+    <circle cx="200" cy="56" r="30" fill="#ffd27a" stroke="#ff8a3d" stroke-width="3.5"/>
+    <path d="M190 62 l5 -10 l5 10 l5 -10 l5 10" fill="none" stroke="#f06a1c" stroke-width="2.6" stroke-linejoin="round"/>
+    <rect x="187" y="82" width="26" height="14" rx="3.5" fill="#ff8a3d"/>
+    <!-- carte électronique -->
+    <rect x="120" y="112" width="160" height="140" rx="12" fill="#0e9f6e" stroke="#0b5e44" stroke-width="3"/>
+    <g fill="#fffaf5"><circle cx="136" cy="128" r="5"/><circle cx="264" cy="128" r="5"/><circle cx="136" cy="236" r="5"/><circle cx="264" cy="236" r="5"/></g>
+    <g fill="none" stroke="#9be3c3" stroke-width="2.4" stroke-linecap="round"><path d="M140 175 H165"/><path d="M140 195 H165"/><path d="M235 175 H252 L262 165"/><path d="M235 195 H262"/><path d="M190 215 V238"/><path d="M210 215 V232 H230"/></g>
+    <g fill="#ffd27a"><circle cx="140" cy="175" r="3.5"/><circle cx="140" cy="195" r="3.5"/><circle cx="262" cy="165" r="3.5"/><circle cx="262" cy="195" r="3.5"/><circle cx="190" cy="238" r="3.5"/><circle cx="230" cy="232" r="3.5"/></g>
+    <rect x="165" y="145" width="70" height="70" rx="7" fill="#123128"/>
+    <g fill="#ffd27a"><rect x="175" y="139" width="5" height="6"/><rect x="190" y="139" width="5" height="6"/><rect x="205" y="139" width="5" height="6"/><rect x="220" y="139" width="5" height="6"/><rect x="175" y="215" width="5" height="6"/><rect x="190" y="215" width="5" height="6"/><rect x="205" y="215" width="5" height="6"/><rect x="220" y="215" width="5" height="6"/></g>
+    <text x="200" y="185" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="14" fill="#ffd27a" letter-spacing="1.5">TRWS</text>
+    <!-- fonctions autour -->
+    <g fill="#fff" stroke="#ff8a3d" stroke-width="3"><circle cx="60" cy="120" r="27"/><circle cx="60" cy="228" r="27"/><circle cx="340" cy="120" r="27"/><circle cx="340" cy="228" r="27"/></g>
+    <g fill="none" stroke="#0b5e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(45 105) scale(1.25)"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></g>
+      <g transform="translate(45 213) scale(1.25)"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g>
+      <g transform="translate(325 105) scale(1.25)"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".6"/></g>
+      <g transform="translate(325 213) scale(1.25)"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></g>
+    </g>
+  </svg>
+
+  <h1>De l'idée<br><em>au prototype.</em></h1>
+  <p class="sous">Cartes électroniques, systèmes embarqués, logiciels et pièces 3D : une équipe d'étudiants ingénieurs de l'ENSEA donne vie à vos projets.</p>
+
+  <div class="bas">
+    <div><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><b>Électronique</b><span>Schémas, cartes, mesures</span></div>
+    <div><svg class="ico" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".6"/></svg><b>Embarqué</b><span>STM32, ESP32, Arduino</span></div>
+    <div><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M9 8l-2 2 2 2M15 8l2 2-2 2"/></svg><b>Informatique</b><span>Python, données, interfaces</span></div>
+    <div><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><b>Mécanique 3D</b><span>Supports, boîtiers, pièces</span></div>
+  </div>
+</section>
+
+<!-- ======================= P2 QUI SOMMES-NOUS ======================= -->
+<section class="page">
+  <div class="bandeau">
+    <img src="../Projects lists to build portfolio/site-web-portfolio/images/drone-cablage.jpg" alt="">
+    <img src="../Projects lists to build portfolio/site-web-portfolio/images/intercom-v2.jpg" alt="">
+    <img src="../Projects lists to build portfolio/site-web-portfolio/images/cartographie-support.jpg" alt="">
+    <img src="../Projects lists to build portfolio/site-web-portfolio/images/voiture-oscilloscope.jpg" alt="">
+  </div>
+  <div class="marge" style="padding-top:10mm">
+    <span class="surtitre">01 · Qui sommes-nous</span>
+    <h2 class="titre">Des ingénieurs en formation,<br>au service de <em>vos projets.</em></h2>
+    <p class="chapo">TRWS réunit des étudiants de l'ENSEA, école d'ingénieurs en électronique, informatique et systèmes embarqués. Nous concevons, prototypons et programmons les objets et outils dont vous avez besoin, avec la rigueur d'un bureau d'études et la souplesse d'une petite équipe.</p>
+    <div class="pourqui"><span class="lbl">Pour qui ?</span><span>Start-ups</span><span>PME et artisans</span><span>Commerces</span><span>Associations</span><span>Laboratoires</span><span>Lieux culturels</span><span>Événementiel</span><span>Porteurs de projet</span></div>
+  </div>
+
+  <div class="atouts">
+    <div class="atout"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><div><h3>Un seul interlocuteur</h3><p>Électronique, programmation et pièces 3D dans la même équipe, de l'idée au prototype.</p></div></div>
+    <div class="atout"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><div><h3>Vous restez autonome</h3><p>Schémas, code et notice livrés à chaque projet. Rien n'est gardé secret.</p></div></div>
+    <div class="atout"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><div><h3>Vraiment sur mesure</h3><p>Chaque solution part de votre besoin, pas d'un catalogue.</p></div></div>
+    <div class="atout"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-2.5-1.5c-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.9 2.5 2.1-1 2-2.5 2A2.6 2.6 0 0 1 9.5 15M12 6v1.5M12 16.5V18"/></svg></span><div><h3>Un tarif étudiant</h3><p>Des prix accessibles, avec un devis clair avant de commencer.</p></div></div>
+  </div>
+
+  <div class="lecture">
+    <h3>Comment lire nos réalisations ?</h3>
+    <p>Chacun de nos projets est une brique technique. Regardez ce qu'elle fait, puis imaginez ce qu'elle ferait chez vous.</p>
+    <div class="flux">
+      <div class="bloc"><small>1 · Le projet</small><b>Ce que nous avons construit</b><span>Le besoin, le travail réalisé, le résultat.</span></div>
+      <div class="fl">→</div>
+      <div class="bloc"><small>2 · La brique</small><b>Ce qu'elle sait faire</b><span>Mesurer, commander, communiquer, afficher…</span></div>
+      <div class="fl">→</div>
+      <div class="bloc fort"><small>3 · Et chez vous ?</small><b>Votre version</b><span>Nous l'adaptons à votre métier et à vos contraintes.</span></div>
+    </div>
+  </div>
+  <div class="pied"><span>TRWS · Plaquette commerciale</span><b>02</b></div>
+</section>
+
+<!-- ======================= P3 INTERCOM ======================= -->
+<section class="page real">
+  <div class="entete">
+    <div class="ligne"><span class="surtitre">Réalisation 01 · ENSEA · 2025</span><span class="tag-form">Projet de formation</span></div>
+    <h2 class="titre">Intercom Bluetooth<br><em>pour casque de moto</em></h2>
+    <p class="chapo">Une carte compacte pour écouter de la musique et gérer ses appels depuis le casque.</p>
+  </div>
+  <div class="galerie">
+    <img class="grande" src="../Projects lists to build portfolio/site-web-portfolio/images/intercom-v1.jpg" alt="Les deux faces de la première carte">
+    <img src="../Projects lists to build portfolio/site-web-portfolio/images/intercom-v2.jpg" alt="Deuxième version de la carte avec son haut-parleur">
+    <div class="chiffres"><div><b>2</b><span>versions de carte fabriquées</span></div><div><b>4 h</b><span>d'autonomie minimum visée</span></div><div><b>5.3</b><span>version Bluetooth visée</span></div></div>
+  </div>
+  <div class="detail">
+    <div>
+      <h3>Le point de départ</h3>
+      <p>Tenir dans un casque, se recharger en USB-C, durer plus de 4 heures et se piloter avec quelques boutons : volume, titres, appels.</p>
+      <h3>Le résultat</h3>
+      <p>La deuxième carte est partiellement fonctionnelle : un ordinateur la détecte et s'y connecte en Bluetooth.</p>
+    </div>
+    <div>
+      <h3>Ce que nous avons fait</h3>
+      <ul>
+        <li>Choix du module audio Bluetooth BM83, livré avec son firmware.</li>
+        <li>Conception d'une première carte à 4 couches, puis d'une deuxième à 2 couches.</li>
+        <li>Configuration et mise à jour du firmware du module.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="outils"><span>BM83</span><span>UART</span><span>USB-C</span><span>Régulateur AZ1117C</span><span>USBLC6-2</span></div>
+  <div class="chezvous">
+    <div class="tete"><h3>Et chez vous ?</h3></div>
+    <p class="brique">La brique : <b>un petit objet sans fil qui joue du son, se pilote avec des boutons et se recharge en USB-C.</b> Elle pourrait devenir :</p>
+    <div class="idees">
+      <div class="idee"><svg class="ico"><use href="#i-musee"/></svg><div><small>Musées et visites</small><span>Un audioguide compact déclenché par un bouton</span></div></div>
+      <div class="idee"><svg class="ico"><use href="#i-boutique"/></svg><div><small>Commerces et stands</small><span>Un message sonore qui accueille les visiteurs</span></div></div>
+      <div class="idee"><svg class="ico"><use href="#i-equipe"/></svg><div><small>Équipes sur le terrain</small><span>Un boîtier de communication mains libres</span></div></div>
+      <div class="idee"><svg class="ico"><use href="#i-objet"/></svg><div><small>Vos produits</small><span>Du son et du Bluetooth dans un objet existant</span></div></div>
+    </div>
+    <p class="fin">Une autre idée ? Nous l'adaptons à votre besoin.</p>
+  </div>
+  <div class="pied"><span>TRWS · Plaquette commerciale</span><b>03</b></div>
+</section>
+
+<!-- ======================= P4 DRONE ======================= -->
+<section class="page real creme">
+  <div class="entete">
+    <div class="ligne"><span class="surtitre">Réalisation 02 · BTS SNEC · 2023</span><span class="tag-form">Projet de formation</span></div>
+    <h2 class="titre">Drone de livraison <em>de kit médical</em></h2>
+    <p class="chapo">Un octocoptère pensé pour apporter un défibrillateur sur le lieu d'un accident.</p>
+  </div>
+  <div class="galerie">
+    <img class="grande" src="../Projects lists to build portfolio/site-web-portfolio/images/drone-cablage.jpg" alt="Câblage du drone">
+    <img src="../Projects lists to build portfolio/site-web-portfolio/images/drone-routage.jpg" alt="Routage de la carte du train d'atterrissage">
+    <div class="chiffres"><div><b>500 Hz</b><span>fréquence du capteur optique</span></div><div><b>3</b><span>contrôleurs de vol comparés</span></div></div>
+  </div>
+  <div class="detail">
+    <div>
+      <h3>Le point de départ</h3>
+      <p>Acheminer du matériel de secours par les airs sur un trajet GPS. Notre partie : le pilotage et le train d'atterrissage.</p>
+      <h3>Le résultat</h3>
+      <p>À la revue de projet, la détection optique était mesurée sur prototype et la carte du train d'atterrissage était routée.</p>
+    </div>
+    <div>
+      <h3>Ce que nous avons fait</h3>
+      <ul>
+        <li>Comparaison de trois contrôleurs de vol et choix du Pixhawk Cube.</li>
+        <li>Câblage des contrôleurs de moteurs et étalonnage des capteurs et de la radio.</li>
+        <li>Carte du train d'atterrissage : capteur optique, filtre à 500 Hz, ATmega328P et pont en H.</li>
+        <li>Mesures à l'oscilloscope et routage de la carte.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="outils"><span>Pixhawk Cube</span><span>Mission Planner</span><span>ATmega328P</span><span>CNY70</span><span>SysML</span></div>
+  <div class="chezvous">
+    <div class="tete"><h3>Et chez vous ?</h3></div>
+    <p class="brique">La brique : <b>détecter un événement de façon fiable, puis commander un moteur.</b> Elle pourrait devenir :</p>
+    <div class="idees">
+      <div class="idee"><svg class="ico"><use href="#i-usine"/></svg><div><small>Industrie</small><span>Détecter le passage d'une pièce sur une ligne</span></div></div>
+      <div class="idee"><svg class="ico"><use href="#i-porte"/></svg><div><small>Bâtiment</small><span>Ouvrir et fermer une trappe, un volet ou un portail</span></div></div>
+      <div class="idee"><svg class="ico"><use href="#i-colis"/></svg><div><small>Logistique</small><span>Compter des objets sur un convoyeur</span></div></div>
+      <div class="idee"><svg class="ico"><use href="#i-plante"/></svg><div><small>Agriculture</small><span>Déclencher une ouverture selon un capteur</span></div></div>
+    </div>
+    <p class="fin">Une autre idée ? Nous l'adaptons à votre besoin.</p>
+  </div>
+  <div class="pied"><span>TRWS · Plaquette commerciale</span><b>04</b></div>
+</section>
+
+<!-- ======================= P5 CARTOGRAPHIE ======================= -->
+<section class="page real">
+  <div class="entete">
+    <div class="ligne"><span class="surtitre">Réalisation 03 · ENSEA · 2025</span><span class="tag-form">Projet de formation</span></div>
+    <h2 class="titre">Cartographie <em>d'une pièce en 2D</em></h2>
+    <p class="chapo">Un capteur de distance qui balaie la pièce et envoie ses mesures à un ordinateur.</p>
+  </div>
+  <div class="galerie">
+    <img class="grande" src="../Projects lists to build portfolio/site-web-portfolio/images/cartographie-montage.jpg" alt="Le montage de cartographie">
+    <img src="../Projects lists to build portfolio/site-web-portfolio/images/cartographie-support.jpg" alt="Support du capteur modélisé en 3D">
+    <div class="chiffres"><div><b>360°</b><span>de balayage</span></div><div><b>3 200</b><span>micropas par tour</span></div><div><b>40 h</b><span>de séances de projet</span></div></div>
+  </div>
+  <div class="detail">
+    <div>
+      <h3>Le point de départ</h3>
+      <p>Balayer une pièce avec un capteur de distance et en dessiner le plan sur un ordinateur.</p>
+      <h3>Le résultat</h3>
+      <p>Un prototype assemblé qui réunit le balayage motorisé, la liaison série et l'affichage en direct.</p>
+    </div>
+    <div>
+      <h3>Ce que nous avons fait</h3>
+      <ul>
+        <li>Mise en service du capteur de distance VL53L1X en I²C sur Arduino.</li>
+        <li>Moteur pas à pas 12 V à la place d'un servomoteur limité à 180°.</li>
+        <li>Pièces modélisées sous Onshape : base fixée au moteur et transmission par courroie.</li>
+        <li>Script Python qui lit le port série et trace les points en direct.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="outils"><span>Arduino</span><span>VL53L1X</span><span>Python</span><span>Matplotlib</span><span>Onshape</span></div>
+  <div class="chezvous">
+    <div class="tete"><h3>Et chez vous ?</h3></div>
+    <p class="brique">La brique : <b>mesurer des distances, piloter un moteur précis et afficher les mesures en direct.</b> Elle pourrait devenir :</p>
+    <div class="idees">
+      <div class="idee"><svg class="ico"><use href="#i-labo"/></svg><div><small>Laboratoires</small><span>Un banc de mesure automatisé</span></div></div>
+      <div class="idee"><svg class="ico"><use href="#i-cuve"/></svg><div><small>Stockage</small><span>Suivre le niveau d'une cuve ou d'un silo</span></div></div>
+      <div class="idee"><svg class="ico"><use href="#i-regle"/></svg><div><small>Ateliers</small><span>Contrôler les dimensions d'une pièce</span></div></div>
+      <div class="idee"><svg class="ico"><use href="#i-plan"/></svg><div><small>Bâtiment</small><span>Relever rapidement le plan d'un local</span></div></div>
+    </div>
+    <p class="fin">Une autre idée ? Nous l'adaptons à votre besoin.</p>
+  </div>
+  <div class="pied"><span>TRWS · Plaquette commerciale</span><b>05</b></div>
+</section>
+
+<!-- ======================= P6 VOITURE ======================= -->
+<section class="page real creme">
+  <div class="entete">
+    <div class="ligne"><span class="surtitre">Réalisation 04 · ENSEA · 2025</span><span class="tag-form">Projet de formation</span></div>
+    <h2 class="titre">Voiture radiocommandée<br><em>avec caméra</em></h2>
+    <p class="chapo">Un châssis en aluminium, un moteur 24 V et une caméra pour suivre la route en direct.</p>
+  </div>
+  <div class="galerie">
+    <img class="grande" src="../Projects lists to build portfolio/site-web-portfolio/images/voiture-chassis.jpg" alt="Châssis en aluminium">
+    <img src="../Projects lists to build portfolio/site-web-portfolio/images/voiture-camera.jpg" alt="Module ESP32 et sa caméra">
+    <div class="chiffres"><div><b>24 V</b><span>pour le moteur</span></div><div><b>3 000</b><span>tours par minute</span></div><div><b>2,4 GHz</b><span>liaison radio</span></div></div>
+  </div>
+  <div class="detail">
+    <div>
+      <h3>Le point de départ</h3>
+      <p>Piloter une voiture à distance, en marche avant comme en marche arrière, et suivre ses déplacements en temps réel.</p>
+      <h3>Le résultat</h3>
+      <p>Une voiture assemblée, avec sa commande moteur et sa caméra. La recharge solaire étudiée n'a pas été intégrée.</p>
+    </div>
+    <div>
+      <h3>Ce que nous avons fait</h3>
+      <ul>
+        <li>Lecture par une STM32 du signal de la radiocommande 2,4 GHz.</li>
+        <li>Adaptation de ce signal pour commander le moteur par un double pont en H.</li>
+        <li>Module ESP32 avec caméra, consultable depuis un navigateur.</li>
+        <li>Étude d'une recharge solaire : 22 V relevés au soleil sur le panneau.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="outils"><span>STM32L476</span><span>ESP32-CAM</span><span>Double pont en H</span><span>PWM</span><span>Oscilloscope</span></div>
+  <div class="chezvous">
+    <div class="tete"><h3>Et chez vous ?</h3></div>
+    <p class="brique">La brique : <b>commander un moteur puissant à distance et voir en direct ce qui se passe.</b> Elle pourrait devenir :</p>
+    <div class="idees">
+      <div class="idee"><svg class="ico"><use href="#i-robot"/></svg><div><small>Logistique</small><span>Un chariot ou un robot télécommandé</span></div></div>
+      <div class="idee"><svg class="ico"><use href="#i-camera"/></svg><div><small>Surveillance</small><span>Une caméra consultable depuis un navigateur</span></div></div>
+      <div class="idee"><svg class="ico"><use href="#i-loupe"/></svg><div><small>Maintenance</small><span>Inspecter un endroit difficile d'accès</span></div></div>
+      <div class="idee"><svg class="ico"><use href="#i-moteur"/></svg><div><small>Machines</small><span>Piloter un moteur 24 V par microcontrôleur</span></div></div>
+    </div>
+    <p class="fin">Une autre idée ? Nous l'adaptons à votre besoin.</p>
+  </div>
+  <div class="pied"><span>TRWS · Plaquette commerciale</span><b>06</b></div>
+</section>
+
+<!-- ======================= P7 TRAVAILLONS ENSEMBLE ======================= -->
+<section class="page">
+  <div class="marge" style="padding-top:18mm">
+    <span class="surtitre">02 · Travaillons ensemble</span>
+    <h2 class="titre">Trois façons<br>de <em>démarrer.</em></h2>
+    <p class="chapo">Vous avez une idée, un besoin ou un système à améliorer : choisissez le point d'entrée qui vous convient.</p>
+  </div>
+
+  <div class="formules">
+    <div class="formule">
+      <span class="num">FORMULE 1</span>
+      <h3>Étude de faisabilité</h3>
+      <p class="pour">Pour savoir si votre idée est réalisable, et à quel coût.</p>
+      <ul>
+        <li>Analyse de votre besoin</li>
+        <li>Choix des composants et de l'architecture</li>
+        <li>Estimation du budget et du délai</li>
+        <li>Un rapport clair pour décider</li>
+      </ul>
+      <p class="prix">Forfait · <span class="aComp">[prix]</span></p>
+    </div>
+    <div class="formule phare">
+      <span class="badge">Le cœur de notre offre</span>
+      <span class="num">FORMULE 2</span>
+      <h3>Prototype sur mesure</h3>
+      <p class="pour">Pour passer de l'idée à un objet qui fonctionne.</p>
+      <ul>
+        <li>Conception électronique et logicielle</li>
+        <li>Carte, code et boîtier 3D</li>
+        <li>Tests et mesures sur banc</li>
+        <li>Schémas, code et notice livrés</li>
+      </ul>
+      <p class="prix">Sur devis</p>
+    </div>
+    <div class="formule">
+      <span class="num">FORMULE 3</span>
+      <h3>Accompagnement</h3>
+      <p class="pour">Pour améliorer, réparer ou faire évoluer un système existant.</p>
+      <ul>
+        <li>Diagnostic et dépannage</li>
+        <li>Nouvelles fonctions</li>
+        <li>Formation de votre équipe</li>
+      </ul>
+      <p class="prix">Sur devis · <span class="aComp">[ou prix]</span></p>
+    </div>
+  </div>
+
+  <div class="frise">
+    <div class="etape"><div class="rond"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Comprendre</h3><p>Nous précisons avec vous le besoin, les contraintes et le budget.</p></div>
+    <div class="etape"><div class="rond"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div><h3>Choisir</h3><p>Nous comparons les solutions et les composants avant de concevoir.</p></div>
+    <div class="etape"><div class="rond"><svg class="ico" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><h3>Fabriquer</h3><p>Nous réalisons un prototype, puis nous le mesurons et le corrigeons.</p></div>
+    <div class="etape"><div class="rond"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Transmettre</h3><p>Vous recevez les schémas, le code et la documentation.</p></div>
+  </div>
+
+  <div class="livrables">
+    <h3>Ce que vous recevez à la fin d'un projet</h3>
+    <div class="grille">
+      <div><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4v6H7zM14 9h3M14 12h3M14 15h3"/></svg>Les schémas électroniques</div>
+      <div><svg class="ico" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Le code commenté</div>
+      <div><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h6M8 13h6"/></svg>Une notice d'utilisation</div>
+      <div><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Les fichiers 3D</div>
+    </div>
+  </div>
+
+  <div class="engag">
+    <div><h3>Fiabilité</h3><p>Chaque prototype est mesuré et testé avant de vous être remis.</p></div>
+    <div><h3>Réactivité</h3><p>Une petite équipe, un interlocuteur direct, des réponses rapides.</p></div>
+    <div><h3>Transparence</h3><p>Un devis clair, des choix expliqués, et aucun code ni schéma gardé secret.</p></div>
+  </div>
+  <div class="pied"><span>TRWS · Plaquette commerciale</span><b>07</b></div>
+</section>
+
+<!-- ======================= P8 CONTACT ======================= -->
+<section class="page contact">
+  <div class="centre">
+    <span class="surtitre">Parlons de votre projet</span>
+    <h2>Une réalisation vous<br>a donné une idée ?<br><em>Construisons la vôtre.</em></h2>
+    <p class="chapo">Décrivez-nous votre besoin, même en quelques lignes. Nous revenons vers vous avec une première piste de solution.</p>
+    <span class="offert"><svg class="ico" viewBox="0 0 24 24" style="stroke-width:2.2"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z"/></svg>Premier échange et devis gratuits</span>
+  </div>
+
+  <div class="coords">
+    <ul>
+      <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>E-mail</small><span class="aComp">[e-mail à compléter]</span></span></li>
+      <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Téléphone</small><span class="aComp">[téléphone à compléter]</span></span></li>
+      <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span><small>Site web</small><span class="aComp">[adresse du site à compléter]</span></span></li>
+      <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Basés à</small><span class="aComp">[ville à compléter]</span></span></li>
+    </ul>
+    <div><div class="qr">[QR code<br>du site]</div><p>Tous nos projets en détail</p></div>
+  </div>
+
+  <div class="suite">
+    <div><b>1</b><p>Vous nous décrivez votre besoin</p></div>
+    <div><b>2</b><p>Nous étudions la faisabilité</p></div>
+    <div><b>3</b><p>Vous recevez une proposition et un devis</p></div>
+  </div>
+
+  <div class="logo"><svg><use href="#logo"/></svg><span><b>TRWS</b><small>Électronique · Embarqué · 3D</small></span></div>
+  <p class="mentions">TRWS, structure d'étudiants ingénieurs de l'ENSEA · <span class="aComp">[statut juridique et SIRET à compléter]</span><br>Les réalisations présentées sont des projets de formation, pas des missions réalisées pour des clients.</p>
+</section>
+
+</body>
+</html>
